@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Data Structures and File Handling in C++</title>
+    <style>
+        pre {
+            background-color: #f0f0f0;
+            padding: 10px;
+            border: 1px solid #ccc;
+        }
+        .output {
+            background-color: #f0f0f0;
+            padding: 10px;
+            border: 1px solid #ccc;
+            font-family: monospace;
+        }
+    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>File Handling in C++</h1>
+    
+    <h2>Theory</h2>
+    
+    <p>In C++, file handling is managed using the <code>fstream</code> library. This library provides facilities to work with files through streams. The main classes for file handling are:</p>
+    <ul>
+        <li><strong>ifstream</strong>: For reading from files.</li>
+        <li><strong>ofstream</strong>: For writing to files.</li>
+        <li><strong>fstream</strong>: For both reading and writing to files.</li>
+    </ul>
+    
+    <h2>C++ File Handling Examples with Output</h2>
+    
+    <h3>1. Writing to a File</h3>
+    <p>The following C++ code demonstrates how to write data to a file:</p>
+    
+    <pre><code>
+#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+
+using namespace std;
+
+int main() {
+    // Create an ofstream object
+    ofstream outFile("example.txt");
+
+    // Check if the file was opened successfully
+    if (!outFile) {
+        cerr &lt;&lt; "Error opening file for writing!" &lt;&lt; endl;
+        return 1;
+    }
+
+    // Write data to the file
+    outFile &lt;&lt; "Hello, world!" &lt;&lt; endl;
+    outFile &lt;&lt; "This is a test file." &lt;&lt; endl;
+
+    // Close the file
+    outFile.close();
+
+    cout &lt;&lt; "Data written to file successfully." &lt;&lt; endl;
+
+    return 0;
+}
+    </code></pre>
+    
+    <h3>Output:</h3>
+    <div class="output">
+        Data written to file successfully.
+    </div>
+    
+    <h3>2. Reading from a File</h3>
+    <p>The following C++ code demonstrates how to read data from a file:</p>
+    
+    <pre><code>
+#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+
+using namespace std;
+
+int main() {
+    // Create an ifstream object
+    ifstream inFile("example.txt");
+
+    // Check if the file was opened successfully
+    if (!inFile) {
+        cerr &lt;&lt; "Error opening file for reading!" &lt;&lt; endl;
+        return 1;
+    }
+
+    string line;
+    // Read data from the file
+    cout &lt;&lt; "File contents:" &lt;&lt; endl;
+    while (getline(inFile, line)) {
+        cout &lt;&lt; line &lt;&lt; endl;
+    }
+
+    // Close the file
+    inFile.close();
+
+    return 0;
+}
+    </code></pre>
+    
+    <h3>Output:</h3>
+    <div class="output">
+        File contents:<br>
+        Hello, world!<br>
+        This is a test file.
+    </div>
+    
+    <h3>3. Appending to a File</h3>
+    <p>The following C++ code demonstrates how to append data to an existing file:</p>
+    
+    <pre><code>
+#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+
+using namespace std;
+
+int main() {
+    // Create an ofstream object in append mode
+    ofstream outFile("example.txt", ios::app);
+
+    // Check if the file was opened successfully
+    if (!outFile) {
+        cerr &lt;&lt; "Error opening file for appending!" &lt;&lt; endl;
+        return 1;
+    }
+
+    // Append data to the file
+    outFile &lt;&lt; "Appending new data." &lt;&lt; endl;
+
+    // Close the file
+    outFile.close();
+
+    cout &lt;&lt; "Data appended to file successfully." &lt;&lt; endl;
+
+    return 0;
+}
+    </code></pre>
+    
+    <h3>Output:</h3>
+    <div class="output">
+        Data appended to file successfully.
+    </div>
+    
+</body>
+</html>

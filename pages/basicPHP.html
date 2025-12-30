@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PHP Basics</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>PHP Basics</h1>
+    
+    <h2>Variables</h2>
+    <p>In PHP, a variable is a container that holds a value. Variables are denoted with a dollar sign ($) followed by the variable name. PHP variable names are case-sensitive and should start with a letter or an underscore, followed by any number of letters, numbers, or underscores.</p>
+    <p><strong>Example:</strong></p>
+    <pre>&lt;?php
+  $x = 5; // integer
+  $y = "Hello, World!"; // string
+  echo $x; // outputs 5
+  echo $y; // outputs "Hello, World!"
+?&gt;</pre>
+    <p><strong>Output:</strong></p>
+    <pre>5Hello, World!</pre>
+    <p>In the example above, $x is an integer variable and $y is a string variable. The <code>echo</code> statement is used to output the value of the variables.</p>
+    
+    <h2>Data Types</h2>
+    <p>PHP has several data types that allow you to store different kinds of data. Understanding these data types is crucial for writing efficient and error-free PHP code.</p>
+    <ul>
+        <li><strong>Integers:</strong> Whole numbers without a decimal point. Example: <code>42</code>.</li>
+        <li><strong>Floats:</strong> Decimal numbers. Example: <code>3.14</code>.</li>
+        <li><strong>Strings:</strong> Sequences of characters enclosed in quotes. Example: <code>"Hello, World!"</code>.</li>
+        <li><strong>Booleans:</strong> Represents either <code>true</code> or <code>false</code>.</li>
+        <li><strong>Arrays:</strong> Collections of multiple values stored in a single variable. Example: <code>array(1, 2, 3)</code>.</li>
+        <li><strong>Objects:</strong> Instances of classes which can contain both data (properties) and functions (methods).</li>
+    </ul>
+    <p><strong>Example:</strong></p>
+    <pre>&lt;?php
+  $integerVar = 10; // Integer
+  $floatVar = 10.5; // Float
+  $stringVar = "Hello"; // String
+  $booleanVar = true; // Boolean
+  $arrayVar = array(1, 2, 3); // Array
+  
+  // Outputting values
+  echo $integerVar . "&lt;br&gt;"; // outputs 10
+  echo $floatVar . "&lt;br&gt;"; // outputs 10.5
+  echo $stringVar . "&lt;br&gt;"; // outputs Hello
+  echo $booleanVar . "&lt;br&gt;"; // outputs 1 (true)
+  print_r($arrayVar); // outputs Array ( [0] => 1 [1] => 2 [2] => 3 )
+?&gt;</pre>
+    <p><strong>Output:</strong></p>
+    <pre>10
+10.5
+Hello
+1
+Array ( [0] => 1 [1] => 2 [2] => 3 )</pre>
+    
+    <h2>Operators</h2>
+    <p>Operators are symbols used to perform operations on variables and values. PHP includes a variety of operators:</p>
+    <ul>
+        <li><strong>Arithmetic Operators:</strong> Used for mathematical operations such as addition (<code>+</code>), subtraction (<code>-</code>), multiplication (<code>*</code>), and division (<code>/</code>).</li>
+        <li><strong>Comparison Operators:</strong> Used to compare two values, such as equal to (<code>==</code>), not equal to (<code>!=</code>), greater than (<code>&gt;</code>), and less than (<code>&lt;</code>).</li>
+        <li><strong>Logical Operators:</strong> Used to combine or invert conditions. Examples include <code>&amp;&amp;</code> (logical AND), <code>||</code> (logical OR), and <code>!</code> (logical NOT).</li>
+        <li><strong>Assignment Operators:</strong> Used to assign values to variables. For example, <code>=</code> assigns a value, while <code>+=</code> adds and assigns.</li>
+    </ul>
+    <p><strong>Example:</strong></p>
+    <pre>&lt;?php
+  $x = 5;
+  $y = 3;
+  
+  // Arithmetic Operators
+  echo $x + $y . "&lt;br&gt;"; // outputs 8
+  echo $x - $y . "&lt;br&gt;"; // outputs 2
+  echo $x * $y . "&lt;br&gt;"; // outputs 15
+  echo $x / $y . "&lt;br&gt;"; // outputs 1.6667
+  
+  // Comparison Operators
+  echo ($x > $y) ? "true&lt;br&gt;" : "false&lt;br&gt;"; // outputs true
+  echo ($x == $y) ? "true&lt;br&gt;" : "false&lt;br&gt;"; // outputs false
+  
+  // Logical Operators
+  $a = true;
+  $b = false;
+  echo ($a && $b) ? "true&lt;br&gt;" : "false&lt;br&gt;"; // outputs false
+  echo ($a || $b) ? "true&lt;br&gt;" : "false&lt;br&gt;"; // outputs true
+  echo (!$a) ? "true&lt;br&gt;" : "false&lt;br&gt;"; // outputs false
+?&gt;</pre>
+    <p><strong>Output:</strong></p>
+    <pre>8
+2
+15
+1.6666666666667
+true
+false
+false
+true
+false</pre>
+    
+    <h2>Control Structures</h2>
+    <p>Control structures in PHP allow you to control the flow of your code based on certain conditions or repetitive actions. Common control structures include:</p>
+    <ul>
+        <li><strong>if-else Statements:</strong> Executes code blocks based on whether a condition is true or false.</li>
+        <li><strong>switch Statements:</strong> Allows you to select one of many code blocks to execute, based on a variable's value.</li>
+        <li><strong>Loops:</strong> Repeats code blocks multiple times. Types of loops include <code>for</code>, <code>while</code>, and <code>do-while</code>.</li>
+    </ul>
+    <p><strong>Example:</strong></p>
+    <pre>&lt;?php
+  $x = 5;
+  
+  // if-else Statement
+  if ($x > 10) {
+    echo "x is greater than 10&lt;br&gt;";
+  } else {
+    echo "x is less than or equal to 10&lt;br&gt;";
+  }
+  
+  // switch Statement
+  switch ($x) {
+    case 1:
+      echo "x is 1&lt;br&gt;";
+      break;
+    case 5:
+      echo "x is 5&lt;br&gt;";
+      break;
+    default:
+      echo "x is neither 1 nor 5&lt;br&gt;";
+  }
+  
+  // Loops
+  // for Loop
+  for ($i = 0; $i < 3; $i++) {
+    echo "for loop iteration $i&lt;br&gt;";
+  }
+  
+  // while Loop
+  $i = 0;
+  while ($i < 3) {
+    echo "while loop iteration $i&lt;br&gt;";
+    $i++;
+  }
+  
+  // do-while Loop
+  $i = 0;
+  do {
+    echo "do-while loop iteration $i&lt;br&gt;";
+    $i++;
+  } while ($i < 3);
+?&gt;</pre>
+    <p><strong>Output:</strong></p>
+    <pre>x is less than or equal to 10
+x is 5
+for loop iteration 0
+for loop iteration 1
+for loop iteration 2
+while loop iteration 0
+while loop iteration 1
+while loop iteration 2
+do-while loop iteration 0
+do-while loop iteration 1
+do-while loop iteration 2</pre>
+    
+    <h2>Functions</h2>
+    <p>Functions are reusable blocks of code that perform a specific task. PHP has many built-in functions, and you can also define your own functions. Functions can take arguments and return values.</p>
+    <p><strong>Example:</strong></p>
+    <pre>&lt;?php
+  function greet($name) {
+    return "Hello, " . $name . "!";
+  }
+  
+  // Calling the function and outputting the result
+  $message = greet("John");
+  echo $message; // outputs "Hello, John!"
+?&gt;</pre>
+</body>
+</html>

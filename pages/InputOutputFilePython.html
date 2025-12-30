@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python File Input and Output</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Python File Input and Output</h1>
+    
+    <h2>Introduction to File I/O</h2>
+    <p>File Input/Output (I/O) operations are crucial for handling data stored in files. Python provides built-in functions and methods to read from, write to, append to, and delete files, making it easy to manage and manipulate data.</p>
+
+    <h2>Step 1: Writing to a File</h2>
+    <p>To write data to a file, you use the <code>open()</code> function with the mode set to <code>'w'</code> (write mode). If the file does not exist, it will be created. If it exists, its content will be overwritten.</p>
+    <p>Example of writing to a file:</p>
+    <pre><code># Writing to a file
+with open('example.txt', 'w') as file:
+    file.write("Hello, World!\n")
+    file.write("Welcome to Python File I/O.")
+</code></pre>
+    <p>The <code>with</code> statement ensures that the file is properly closed after writing. The <code>write()</code> method writes a string to the file.</p>
+
+    <h2>Step 2: Reading from a File</h2>
+    <p>To read data from a file, use the <code>open()</code> function with the mode set to <code>'r'</code> (read mode). You can then use methods like <code>read()</code>, <code>readline()</code>, or <code>readlines()</code> to access the file's content.</p>
+    <p>Example of reading from a file:</p>
+    <pre><code># Reading from a file
+with open('example.txt', 'r') as file:
+    content = file.read()
+    print(content)
+</code></pre>
+    <p>The <code>read()</code> method reads the entire file content into a string. Other methods include <code>readline()</code> for reading one line at a time and <code>readlines()</code> for reading all lines into a list.</p>
+
+    <h2>Step 3: Appending to a File</h2>
+    <p>To add content to an existing file without overwriting it, use the <code>'a'</code> mode (append mode). This mode opens the file for writing and appends data to the end of the file.</p>
+    <p>Example of appending to a file:</p>
+    <pre><code># Appending to a file
+with open('example.txt', 'a') as file:
+    file.write("\nThis line is appended.")
+</code></pre>
+    <p>The <code>'a'</code> mode ensures that new content is added after the existing data, preserving the previous content.</p>
+
+    <h2>Step 4: Deleting a File</h2>
+    <p>To delete a file, you use the <code>os</code> module. This module provides a function <code>remove()</code> to delete files. Be cautious with this operation, as it permanently deletes the file.</p>
+    <p>Example of deleting a file:</p>
+    <pre><code># Importing the os module
+import os
+
+# Deleting a file
+if os.path.exists('example.txt'):
+    os.remove('example.txt')
+    print("File deleted successfully.")
+else:
+    print("The file does not exist.")
+</code></pre>
+    <p>The <code>os.path.exists()</code> function checks if the file exists before attempting to delete it with <code>os.remove()</code>. This prevents errors if the file is not found.</p>
+
+    <h2>Conclusion</h2>
+    <p>You've learned how to perform essential file operations in Python, including writing to files, reading from files, appending data, and deleting files. Mastery of these file I/O operations is fundamental for managing data and building robust Python applications.</p>
+</body>
+</html>

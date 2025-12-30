@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C Programming Basics</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>C Programming Basics</h1>
+    <h2>Variables</h2>
+    <p>A variable is a named storage location that holds a value.</p>
+    <p>Syntax: data_type variable_name;</p>
+    <p>Example: int x;<br> declares a variable `x` of type `int`.</p>
+   
+    <br>
+
+    <h2>Data Types</h2>
+    <p>C has several built-in data types, including:</p>
+    <ul>
+        <li>`int`: integer, e.g. 1, 2, etc.</li>
+        <li>`float`: floating-point number, e.g. 3.14, -0.5, etc.</li>
+        <li>`char`: single character, e.g. 'a', 'B', etc.</li>
+        <li>`double`: double-precision floating-point number, e.g. `3.14159`, `-0.0005`, etc.</li>
+    </ul>
+    <br>
+	 <h3>Example:</h3>
+    <p>Here is an example C program that demonstrates variables, data types, and operators:</p>
+    <pre>
+        <code>
+#include&lt;stdio.h&gt;
+
+int main() {
+    // Declare an integer variable
+    int x;
+    x = 10;  // Assign a value to x
+
+    // Declare a floating-point variable
+    float y;
+    y = 3.14;  // Assign a value to y
+
+    // Declare a character variable
+    char z;
+    z = 'A';  // Assign a value to z
+
+    // Print the values of the variables
+    printf("x = %d\n", x);
+    printf("y = %f\n", y);
+    printf("z = %c\n", z);
+
+    return 0;
+}
+ </code>
+    </pre>
+    <p>Output:</p>
+    <pre>
+        x = 10
+        y = 3.140000
+        z = A
+    </pre>
+    <br>
+
+    <h2>Operators</h2>
+    <p>C has several operators, including:</p>
+    <ul>
+        <li>`+`: addition, e.g. `2 + 3` equals `5`</li>
+        <li>`-`: subtraction, e.g. `5 - 2` equals `3`</li>
+        <li>`*`: multiplication, e.g. `4 * 5` equals `20`</li>
+        <li>`/`: division, e.g. `10 / 2` equals `5`</li>
+        <li>`%`: modulus (remainder), e.g. `17 % 5` equals `2`</li>
+    </ul>
+    <br>
+	 <h2>Example Program</h2>
+    <p>Here is an example C program that demonstrates variables, data types, and operators:</p>
+    <pre>
+        <code>
+#include&lt;stdio.h&gt;
+
+int main() {
+    int a = 5;
+    int b = 2;
+
+    <h4>//Arithmetic operators:</h4>
+    int sum = a + b;  // Addition
+    int diff = a - b;  // Subtraction
+    int prod = a * b;  // Multiplication
+    int quot = a / b;  // Division
+    int rem = a % b;  // Modulus (remainder)
+
+    <h4>//Assignment operators:</h4>
+    a += 2;  // Equivalent to a = a + 2
+    b -= 1;  // Equivalent to b = b - 1
+    a *= 3;  // Equivalent to a = a * 3
+    b /= 2;  // Equivalent to b = b / 2
+    a %= 4;  // Equivalent to a = a % 4
+
+    <h4>//Comparison operators:</h4>
+    int isEqual = (a == b);  // Check if a is equal to b
+    int isNotEqual = (a != b);  // Check if a is not equal to b
+    int isGreater = (a > b);  // Check if a is greater than b
+    int isLess = (a < b);  // Check if a is less than b
+    int isGreaterEqual = (a >= b);  // Check if a is greater than or equal to b
+    int isLessEqual = (a <= b);  // Check if a is less than or equal to b
+
+    // Logical operators
+    int andResult = (a > 2) && (b < 3);  // Check if both conditions are true
+    int orResult = (a > 2) || (b < 3);  // Check if at least one condition is true
+    int notResult = !(a > 2);  // Check if the condition is false
+
+    <h4>//Bitwise operators:</h4>
+    int andBitwise = a & b;  // Bitwise AND
+    int orBitwise = a | b;  // Bitwise OR
+    int xorBitwise = a ^ b;  // Bitwise XOR
+    int notBitwise = ~a;  // Bitwise NOT
+    int leftShift = a << 1;  // Left shift
+    int rightShift = a >> 1;  // Right shift
+
+    // Print the results
+    printf("a + b = %d\n", sum);
+    printf("a - b = %d\n", diff);
+    printf("a * b = %d\n", prod);
+    printf("a / b = %d\n", quot);
+    printf("a %% b = %d\n", rem);
+    printf("a += 2: a = %d\n", a);
+    printf("b -= 1: b = %d\n", b);
+    printf("a *= 3: a = %d\n", a);
+    printf("b /= 2: b = %d\n", b);
+    printf("a %%= 4: a = %d\n", a);
+    printf("a == b: %d\n", isEqual);
+    printf("a != b: %d\n", isNotEqual);
+    printf("a > b: %d\n", isGreater);
+    printf("a < b: %d\n", isLess);
+    printf("a >= b: %d\n", isGreaterEqual);
+    printf("a <= b: %d\n", isLessEqual);
+    printf("(a > 2) && (b < 3): %d\n", andResult);
+    printf("(a > 2) || (b < 3): %d\n", orResult);
+    printf("!(a > 2): %d\n", notResult);
+    printf("a & b: %d\n", andBitwise);
+    printf("a | b: %d\n", orBitwise);
+    printf("a ^ b: %d\n", xorBitwise);
+    printf("~a: %d\n", notBitwise);
+    printf("a << 1: %d\n", leftShift);
+    printf("a >> 1: %d\n", rightShift);
+
+    return 0;
+}
+
+ </code>
+    </pre>
+    <p>Output:</p>
+    <pre>
+        a + b = 7
+a - b = 3
+a * b = 10
+a / b = 2
+a % b = 1
+a += 2: a = 7
+b -= 1: b = 1
+a *= 3: a = 21
+b /= 2: b = 0
+a %= 4: a = 1
+a == b: 0
+a != b: 1
+a > b: 1
+a < b: 0
+a >= b: 1
+a <= b: 0
+(a > 2) && (b < 3): 1
+(a > 2) || (b < 3): 1
+!(a > 2): 0
+a & b: 0
+a | b: 3
+a ^ b: 3
+~a: -2
+a << 1: 2
+a >> 1: 0
+    </pre>
+    <br>
+
+
+    <p>Congratulations! You now have a basic understanding of C programming.</p>
+</body>
+</html>

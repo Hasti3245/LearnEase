@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Java Fundamentals</title>
+	<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<h1>Java Fundamentals</h1>
+	
+	<h2>Variables and Data Types</h2>
+	<p>Java has several built-in data types, including:</p>
+	<ul>
+		<li>Integers (int)</li>
+		<li>Floating-point numbers (float, double)</li>
+		<li>Characters (char)</li>
+		<li>Boolean values (boolean)</li>
+	</ul>
+	<pre>
+// Declare and initialize variables
+public class Variables 
+{
+  public static void main(String[] args) 
+  {
+    int x = 5;
+    float y = 3.14f;
+    char z = 'A';
+    boolean isAdmin = true;
+    
+    System.out.println("x = " + x);
+    System.out.println("y = " + y);
+    System.out.println("z = " + z);
+    System.out.println("isAdmin = " + isAdmin);
+  }
+}
+</pre>
+	
+	<h2>Operators</h2>
+	<p>Java has various operators for performing arithmetic, comparison, logical, and assignment operations.</p>
+	<pre>
+// Use operators to perform calculations
+public class Operators 
+{
+  public static void main(String[] args) 
+  {
+    int x = 5;
+    int y = 3;
+    
+    System.out.println("x + y = " + (x + y));
+    System.out.println("x - y = " + (x - y));
+    System.out.println("x * y = " + (x * y));
+    System.out.println("x / y = " + (x / y));
+    
+    System.out.println("x == y = " + (x == y));
+    System.out.println("x != y = " + (x != y));
+    System.out.println("x > y = " + (x > y));
+    System.out.println("x < y = " + (x < y));
+  }
+}
+</pre>
+	
+	<h2>Control Structures</h2>
+	<p>Java has several control structures, including if-else statements, switch statements, loops (for, while, do-while), and jump statements (break, continue, return).</p>
+	<pre>
+// Use if-else statement to make decisions
+public class IfElse
+{
+  public static void main(String[] args)
+  {
+    int x = 5;
+    
+    if (x > 10) 
+	{
+      System.out.println("x is greater than 10");
+    } 
+	else
+    {
+      System.out.println("x is less than or equal to 10");
+    }
+  }
+}
+</pre>
+	
+	<h2>Functions</h2>
+	<p>Java functions are blocks of code that can be called multiple times from different parts of a program.</p>
+	<pre>
+// Define and call a function
+public class Functions 
+{
+  public static void greet(String name)
+  {
+    System.out.println("Hello, " + name + "!");
+  }
+  
+  public static void main(String[] args)
+  {
+    greet("John");
+  }
+}
+</pre>
+	
+	<h2>Arrays</h2>
+	<p>Java arrays are collections of elements of the same data type stored in contiguous memory locations.</p>
+	<pre>
+// Declare and initialize an array
+public class Arrays
+ {
+  public static void main(String[] args)
+  {
+    int[] scores = {90, 80, 70, 60, 50};
+    
+    for (int i = 0; i < scores.length; i++)
+		{
+           System.out.println("Score " + (i + 1) + ": " + scores[i]);
+        }
+  }
+}
+</pre>
+</body>
+</html>

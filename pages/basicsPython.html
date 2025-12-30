@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Programming Fundamentals</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Python Programming Fundamentals</h1>
+    
+    <h2>Introduction to Python</h2>
+    <p>Python is a high-level, interpreted programming language known for its readability and simplicity. Its syntax allows programmers to express concepts in fewer lines of code compared to other programming languages. Python supports multiple programming paradigms, including procedural, object-oriented, and functional programming.</p>
+
+    <h2>Step 1: Writing Your First Python Program</h2>
+    <p>The simplest Python program you can write is one that prints a message to the console. This is often referred to as the "Hello, World!" program. It's a traditional first step in learning any new programming language.</p>
+    <ol>
+        <li>Open your code editor or IDE.</li>
+        <li>Create a new file and name it <code>hello.py</code>.</li>
+        <li>Enter the following code in the file:
+            <pre><code>print("Hello, World!")</code></pre>
+            <p>The <code>print()</code> function outputs the specified message to the console. In this case, it will display the text "Hello, World!".</p>
+        </li>
+        <li>Save the file and run it by opening a terminal or command prompt, navigating to the file's directory, and typing <code>python hello.py</code> or <code>python3 hello.py</code>.</li>
+    </ol>
+
+    <h2>Step 2: Variables and Data Types</h2>
+    <p>Variables are used to store data that can be referenced and manipulated in a program. Python is dynamically typed, which means you don't need to declare a variable's type explicitly. The interpreter determines the type based on the value assigned to the variable.</p>
+    <p>Common data types in Python include:</p>
+    <ul>
+        <li><strong>String</strong>: Represents text. Defined using single or double quotes (e.g., <code>"Hello"</code>).</li>
+        <li><strong>Integer</strong>: Represents whole numbers (e.g., <code>10</code>).</li>
+        <li><strong>Float</strong>: Represents decimal numbers (e.g., <code>3.14</code>).</li>
+        <li><strong>Boolean</strong>: Represents <code>True</code> or <code>False</code> values.</li>
+    </ul>
+    <p>Example of using variables:</p>
+    <pre><code># This is a comment
+name = "Alice"  # String
+age = 30        # Integer
+height = 5.6    # Float
+
+print(name)
+print(age)
+print(height)
+</code></pre>
+    <p>Save this code in a file named <code>variables.py</code> and run it to see the output.</p>
+
+    <h2>Step 3: Control Structures</h2>
+    <p>Control structures allow you to control the flow of your program based on certain conditions or repeat actions. Python includes several types of control structures:</p>
+    <ul>
+        <li><strong>If statements</strong>: Used to execute code based on a condition.</li>
+        <li><strong>For loops</strong>: Used to iterate over a sequence (e.g., a list or range).</li>
+        <li><strong>While loops</strong>: Repeats a block of code as long as a condition is true.</li>
+    </ul>
+    <p>Example of control structures:</p>
+    <pre><code># If statement example
+x = 10
+if x > 5:
+    print("x is greater than 5")
+else:
+    print("x is 5 or less")
+
+# Loop example
+for i in range(5):
+    print(i)
+</code></pre>
+    <p>Save this code in a file named <code>control_structures.py</code> and run it to observe the results.</p>
+
+    <h2>Step 4: Functions</h2>
+    <p>Functions are blocks of reusable code that perform a specific task. Functions help you to organize your code, avoid repetition, and improve readability. Functions are defined using the <code>def</code> keyword followed by the function name and parentheses.</p>
+    <p>Example of defining and using a function:</p>
+    <pre><code># Function example
+def greet(name):
+    return f"Hello, {name}!"
+
+message = greet("Alice")
+print(message)
+</code></pre>
+    <p>Save this code in a file named <code>functions.py</code> and run it to see how functions work.</p>
+
+    <h2>Step 5: Lists</h2>
+    <p>Lists are used to store multiple items in a single variable. Lists are ordered, changeable, and allow duplicate values. They are defined using square brackets and can contain elements of different data types.</p>
+    <p>Example of using lists:</p>
+    <pre><code># List example
+fruits = ["apple", "banana", "cherry"]
+
+for fruit in fruits:
+    print(fruit)
+</code></pre>
+    <p>Save this code in a file named <code>lists.py</code> and run it to understand how lists work.</p>
+
+    <h2>Conclusion</h2>
+    <p>You've now been introduced to some basic Python programming concepts, including writing a simple program, using variables and data types, control structures, functions, and lists. These fundamentals will serve as the building blocks for more advanced Python programming. Continue to practice and explore additional Python features to enhance your programming skills!</p>
+</body>
+</html>

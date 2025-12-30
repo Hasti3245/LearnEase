@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Java Exception and Error Handling</title>
+	<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<h1>Java Exception and Error Handling</h1>
+	<h2>Try-Catch Block</h2>
+	<p>The try-catch block is used to catch and handle exceptions in Java.</p>
+	<p>Here is an example of how to use a try-catch block:</p>
+	<pre><code>
+public class TryCatchExample {
+    public static void main(String[] args) {
+        try {
+            int x = 10 / 0;
+        } catch (ArithmeticException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
+}
+</code></pre>
+	
+	<h2>Output:</h2>
+	<div class="output">
+		Error: / by zero
+	</div>
+	
+	<h2>Multiple Catch Blocks</h2>
+	<p>You can have multiple catch blocks to handle different types of exceptions.</p>
+	<p>Here is an example of how to use multiple catch blocks:</p>
+	<pre><code>
+public class MultipleCatchExample {
+    public static void main(String[] args) {
+        try {
+            int x = 10 / 0;
+        } catch (ArithmeticException e) {
+            System.out.println("Arithmetic error: " + e.getMessage());
+        } catch (Exception e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
+}
+</code></pre>
+	
+	<h2>Output:</h2>
+	<div class="output">
+		Arithmetic error: / by zero
+	</div>
+	
+	<h2>Finally Block</h2>
+	<p>The finally block is used to execute code regardless of whether an exception is thrown or not.</p>
+	<p>Here is an example of how to use a finally block:</p>
+	<pre><code>
+public class FinallyExample {
+    public static void main(String[] args) {
+        try {
+            int x = 10 / 0;
+        } catch (ArithmeticException e) {
+            System.out.println("Error: " + e.getMessage());
+        } finally {
+            System.out.println("Finally block executed");
+        }
+    }
+}
+</code></pre>
+	
+	<h2>Output:</h2>
+	<div class="output">
+		Error: / by zero
+		Finally block executed
+	</div>
+	
+	<h2>Throwing Exceptions</h2>
+	<p>You can throw exceptions using the throw keyword.</p>
+	<p>Here is an example of how to throw an exception:</p>
+	<pre><code>
+public class ThrowExample {
+    public static void main(String[] args) {
+        try {
+            throw new ArithmeticException("Custom error message");
+        } catch (ArithmeticException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
+}
+</code></pre>
+	
+	<h2>Output:</h2>
+	<div class="output">
+		Error: Custom error message
+	</div>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Data Structures in C++</title>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Data Structures in C++</h1>
+    
+    <h2>Theory</h2>
+    
+    <h1><u>Arrays</u></h1>
+    <p>In C++, an <strong>array</strong> is a collection of elements of the same data type stored in contiguous memory locations. Arrays are used to store a collection of data, but their size cannot be changed once they are created.</p>
+    <p>Arrays have the following characteristics:</p>
+    <ul>
+        <li><strong>Homogeneous</strong>: All elements of an array must be of the same data type.</li>
+        <li><strong>Fixed Size</strong>: The size of an array is fixed and cannot be changed once it is created.</li>
+        <li><strong>Indexed</strong>: Each element of an array is indexed, meaning it can be accessed using its index.</li>
+    </ul>
+    
+    <h2>C++ Array Example with Output</h2>
+    
+    <p>An array in C++ is a container that holds a fixed number of values of a single type. Arrays are zero-indexed, meaning the first element is at index 0.</p>
+    
+    <h4>Example: Basic Array Operations</h4>
+    <p>The following C++ code demonstrates how to create an array, initialize it, and iterate over its elements:</p>
+    
+    <pre><code>
+#include &lt;iostream&gt;
+
+using namespace std;
+
+int main() {
+    // Create an array of integers
+    int numbers[] = {1, 2, 3, 4, 5};
+    
+    // Print all elements in the array
+    cout &lt;&lt; "Array elements:" &lt;&lt; endl;
+    for (int number : numbers) {
+        cout &lt;&lt; number &lt;&lt; endl;
+    }
+    
+    // Access a specific element
+    int firstElement = numbers[0]; // Accessing the first element
+    cout &lt;&lt; "The first element is: " &lt;&lt; firstElement &lt;&lt; endl;
+
+    return 0;
+}
+    </code></pre>
+    
+    <h2>Output:</h2>
+    <div class="output">
+        Array elements:<br>
+        1<br>
+        2<br>
+        3<br>
+        4<br>
+        5<br>
+        The first element is: 1
+    </div>
+    
+    <p>In the code above:</p>
+    <ul>
+        <li><code>int numbers[] = {1, 2, 3, 4, 5};</code> creates and initializes an array with five integers.</li>
+        <li>The <code>for</code> loop iterates over each element of the array and prints it.</li>
+        <li><code>numbers[0]</code> accesses the first element of the array.</li>
+    </ul>
+    
+    <h1><u>Linked Lists</u></h1>
+    <p>A <strong>linked list</strong> is a dynamic collection of elements, where each element is a separate object known as a node. Each node contains a value and a reference to the next node in the list.</p>
+    <p>Linked lists have the following characteristics:</p>
+    <ul>
+        <li><strong>Dynamic</strong>: The size of a linked list can be changed dynamically.</li>
+        <li><strong>Heterogeneous</strong>: A linked list can store elements of different data types.</li>
+        <li><strong>Insertion and Deletion</strong>: Elements can be inserted or deleted at any position in the list.</li>
+    </ul>
+    
+    <h2>C++ Linked List Example with Output</h2>
+    
+    <p>A <code>LinkedList</code> in C++ can be implemented using pointers and classes. The following example demonstrates basic linked list operations:</p>
+    
+    <pre><code>
+#include &lt;iostream&gt;
+
+using namespace std;
+
+// Node structure
+struct Node {
+    int data;
+    Node* next;
+    Node(int value) : data(value), next(nullptr) {}
+};
+
+// Linked list class
+class LinkedList {
+public:
+    LinkedList() : head(nullptr) {}
+
+    // Add a new node at the end
+    void append(int value) {
+        Node* newNode = new Node(value);
+        if (head == nullptr) {
+            head = newNode;
+        } else {
+            Node* temp = head;
+            while (temp-&gt;next != nullptr) {
+                temp = temp-&gt;next;
+            }
+            temp-&gt;next = newNode;
+        }
+    }
+
+    // Print all elements in the list
+    void print() {
+        Node* temp = head;
+        cout &lt;&lt; "Linked List elements:" &lt;&lt; endl;
+        while (temp != nullptr) {
+            cout &lt;&lt; temp-&gt;data &lt;&lt; endl;
+            temp = temp-&gt;next;
+        }
+    }
+
+private:
+    Node* head;
+};
+
+int main() {
+    LinkedList list;
+
+    list.append(10);
+    list.append(20);
+    list.append(30);
+
+    list.print();
+
+    return 0;
+}
+    </code></pre>
+    
+    <h2>Output:</h2>
+    <div class="output">
+        Linked List elements:<br>
+        10<br>
+        20<br>
+        30
+    </div>
+    
+    <p>In the code above:</p>
+    <ul>
+        <li>The <code>Node</code> structure defines the basic unit of the linked list.</li>
+        <li>The <code>LinkedList</code> class manages the linked list and provides methods to append and print nodes.</li>
+        <li><code>list.append(10);</code> adds nodes to the linked list.</li>
+        <li>The <code>print</code> method iterates over each node and prints its value.</li>
+    </ul>
+    
+    <h1><u>Stacks</u></h1>
+    <p>A <strong>stack</strong> is a linear data structure that follows the Last-In-First-Out (LIFO) principle, meaning the last element added to the stack is the first one to be removed.</p>
+    <p>Stacks have the following characteristics:</p>
+    <ul>
+        <li><strong>LIFO</strong>: The last element added to the stack is the first one to be removed.</li>
+        <li><strong>Push and Pop</strong>: Elements can be added (pushed) or removed (popped) from the top of the stack.</li>
+    </ul>
+    
+    <h2>C++ Stack Example with Output</h2>
+    
+    <p>The following C++ code demonstrates how to use a stack, push elements onto it, and pop elements from it:</p>
+    
+    <pre><code>
+#include &lt;iostream&gt;
+#include &lt;stack&gt;
+
+using namespace std;
+
+int main() {
+    stack<int> s;
+
+    // Push elements onto the stack
+    s.push(10);
+    s.push(20);
+    s.push(30);
+
+    cout &lt;&lt; "Stack elements:" &lt;&lt; endl;
+    stack<int> temp = s;
+    while (!temp.empty()) {
+        cout &lt;&lt; temp.top() &lt;&lt; endl;
+        temp.pop();
+    }
+
+    // Pop an element from the stack
+    int poppedElement = s.top();
+    s.pop();
+    cout &lt;&lt; "Popped element: " &lt;&lt; poppedElement &lt;&lt; endl;
+
+    // Display the stack elements after pop
+    cout &lt;&lt; "Stack after pop:" &lt;&lt; endl;
+    temp = s;
+    while (!temp.empty()) {
+        cout &lt;&lt; temp.top() &lt;&lt; endl;
+        temp.pop();
+    }
+
+    return 0;
+}
+    </code></pre>
+    
+    <h2>Output:</h2>
+    <div class="output">
+        Stack elements:<br>
+        30<br>
+        20<br>
+        10<br>
+        Popped element: 30<br>
+        Stack after pop:<br>
+        20<br>
+        10
+    </div>
+    
+   </body>
+   </html>

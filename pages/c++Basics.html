@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+	<title>C++ Fundamentals</title>
+	<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<h1>C++ Fundamentals</h1>
+	
+	<h2>Variables and Data Types</h2>
+	<p>C++ has several built-in data types, including:</p>
+	<ul>
+		<li>Integers (int)</li>
+		<li>Floating-point numbers (float, double)</li>
+		<li>Characters (char)</li>
+		<li>Boolean values (bool)</li>
+	</ul>
+	<pre>
+// Declare and initialize variables
+#include &lt;iostream&gt;
+
+int main() {
+    int x = 5;
+    float y = 3.14f;
+    char z = 'A';
+    bool isAdmin = true;
+
+    std::cout &lt;&lt; "x = " &lt;&lt; x &lt;&lt; std::endl;
+    std::cout &lt;&lt; "y = " &lt;&lt; y &lt;&lt; std::endl;
+    std::cout &lt;&lt; "z = " &lt;&lt; z &lt;&lt; std::endl;
+    std::cout &lt;&lt; "isAdmin = " &lt;&lt; isAdmin &lt;&lt; std::endl;
+
+    return 0;
+}
+</pre>
+	<p><h3><b>Output:</b></h3></p>
+	<pre>
+x = 5
+y = 3.14
+z = A
+isAdmin = 1
+</pre>
+	
+	<h2>Operators</h2>
+	<p>C++ has various operators for performing arithmetic, comparison, logical, and assignment operations.</p>
+	<pre>
+// Use operators to perform calculations
+#include &lt;iostream&gt;
+
+int main() {
+    int x = 5;
+    int y = 3;
+
+    std::cout &lt;&lt; "x + y = " &lt;&lt; (x + y) &lt;&lt; std::endl;
+    std::cout &lt;&lt; "x - y = " &lt;&lt; (x - y) &lt;&lt; std::endl;
+    std::cout &lt;&lt; "x * y = " &lt;&lt; (x * y) &lt;&lt; std::endl;
+    std::cout &lt;&lt; "x / y = " &lt;&lt; (x / y) &lt;&lt; std::endl;
+
+    std::cout &lt;&lt; "x == y = " &lt;&lt; (x == y) &lt;&lt; std::endl;
+    std::cout &lt;&lt; "x != y = " &lt;&lt; (x != y) &lt;&lt; std::endl;
+    std::cout &lt;&lt; "x > y = " &lt;&lt; (x > y) &lt;&lt; std::endl;
+    std::cout &lt;&lt; "x < y = " &lt;&lt; (x < y) &lt;&lt; std::endl;
+
+    return 0;
+}
+</pre>
+		<p><h3><b>Output:</b></h3></p>
+	<pre>
+x + y = 8
+x - y = 2
+x * y = 15
+x / y = 1
+x == y = 0
+x != y = 1
+x > y = 1
+x < y = 0
+</pre>
+	
+	<h2>Control Structures</h2>
+	<p>C++ has several control structures, including if-else statements, switch statements, loops (for, while, do-while), and jump statements (break, continue, return).</p>
+	<pre>
+// Use if-else statement to make decisions
+#include &lt;iostream&gt;
+
+int main() {
+    int x = 5;
+
+    if (x > 10) {
+        std::cout &lt;&lt; "x is greater than 10" &lt;&lt; std::endl;
+    } else {
+        std::cout &lt;&lt; "x is less than or equal to 10" &lt;&lt; std::endl;
+    }
+
+    return 0;
+}
+</pre>
+		<p><h3><b>Output:</b></h3></p>
+	<pre>
+x is less than or equal to 10
+</pre>
+	

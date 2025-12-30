@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Python Programming</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    
+    <h1>Advanced Python Programming</h1>
+    
+    <h2>Introduction to Advanced Python</h2>
+    <p>Advanced Python programming involves understanding and using more complex features and libraries of Python to build robust and efficient applications. This includes concepts such as object-oriented programming, exception handling, file I/O, and working with modules and packages. Mastering these topics will significantly enhance your Python programming skills.</p>
+
+    <h2>Step 1: Object-Oriented Programming (OOP)</h2>
+    <p>Object-oriented programming (OOP) is a paradigm that uses "objects" to represent data and methods to manipulate that data. Python supports OOP and allows you to create classes and objects. Classes are blueprints for creating objects, and objects are instances of classes.</p>
+    <p>Example of defining and using classes:</p>
+    <pre><code># Class example
+class Person:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    def greet(self):
+        return f"Hello, my name is {self.name} and I am {self.age} years old."
+
+person1 = Person("Alice", 30)
+print(person1.greet())
+</code></pre>
+    <p>Save this code in a file named <code>oop.py</code> and run it to see how classes and objects work.</p>
+
+    <h2>Step 2: Exception Handling</h2>
+    <p>Exception handling in Python allows you to manage errors gracefully and keep your program running smoothly even when unexpected situations occur. You can use <code>try</code>, <code>except</code>, <code>else</code>, and <code>finally</code> blocks to handle exceptions.</p>
+    <p>Example of exception handling:</p>
+    <pre><code># Exception handling example
+try:
+    number = int(input("Enter a number: "))
+    result = 10 / number
+except ZeroDivisionError:
+    print("Error: Cannot divide by zero.")
+except ValueError:
+    print("Error: Invalid input. Please enter a valid number.")
+else:
+    print(f"Result: {result}")
+finally:
+    print("Execution completed.")
+</code></pre>
+    <p>Save this code in a file named <code>exception_handling.py</code> and run it to see how exceptions are handled.</p>
+
+    <h2>Step 3: File Input and Output (I/O)</h2>
+    <p>Python provides built-in functions for reading from and writing to files. This allows you to store and retrieve data from files, which is essential for many applications.</p>
+    <p>Example of reading from and writing to files:</p>
+    <pre><code># File I/O example
+
+# Writing to a file
+with open("example.txt", "w") as file:
+    file.write("Hello, World!\nThis is a Python file.")
+
+# Reading from a file
+with open("example.txt", "r") as file:
+    content = file.read()
+    print(content)
+</code></pre>
+    <p>Save this code in a file named <code>file_io.py</code> and run it to see how file operations work.</p>
+
+    <h2>Step 4: Working with Modules and Packages</h2>
+    <p>Modules are files containing Python code that can be imported and used in other programs. Packages are collections of modules organized in directories. Python s standard library includes many useful modules and packages. You can also create your own.</p>
+    <p>Example of importing and using a module:</p>
+    <pre><code># Using the math module
+import math
+
+print(math.sqrt(16))  # Prints the square root of 16
+print(math.pi)        # Prints the value of pi
+</code></pre>
+    <p>Example of creating and using a custom module:</p>
+    <pre><code># custom_module.py
+def greet(name):
+    return f"Hello, {name}!"
+
+# main.py
+import custom_module
+
+message = custom_module.greet("Alice")
+print(message)
+</code></pre>
+    <p>Save the first block of code in a file named <code>custom_module.py</code> and the second block in a file named <code>main.py</code>. Running <code>main.py</code> will demonstrate how to use custom modules.</p>
+
+    <h2>Conclusion</h2>
+    <p>Understanding advanced Python concepts such as OOP, exception handling, file I/O, and working with modules will enable you to build more complex and efficient Python applications. Continue to explore these topics and practice applying them to real-world problems to deepen your Python knowledge.</p>
+</body>
+</html>

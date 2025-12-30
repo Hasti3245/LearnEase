@@ -1,0 +1,385 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Data Structures in Java</title>
+	<style>
+		pre {
+			background-color: #f0f0f0;
+			padding: 10px;
+			border: 1px solid #ccc;
+		}
+	</style>
+	<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<h1>Data Structures in Java</h1>
+	
+	<h2>Theory</h2>
+	
+	<h1><u>Arrays</u></h1>
+	<p>In Java, an <strong>array</strong> is a collection of elements of the same data type stored in contiguous memory locations. Arrays are used to store a collection of data, but it is not dynamic, meaning its size cannot be changed once it is created.</p>
+	<p>Arrays have the following characteristics:</p>
+	<ul>
+		<li><strong>Homogeneous</strong>: All elements of an array must be of the same data type.</li>
+		<li><strong>Fixed Size</strong>: The size of an array is fixed and cannot be changed once it is created.</li>
+		<li><strong>Indexed</strong>: Each element of an array is indexed, meaning it can be accessed using its index.</li>
+	</ul>
+	<title>Java Array Example with Output</title>
+    
+   <h2>Java Array Example with Output</h2>
+    
+    <p>An array in Java is a container that holds a fixed number of values of a single type. Arrays are zero-indexed, meaning the first element is at index 0.</p>
+    
+    <h4>Example: Basic Array Operations</h4>
+    <p>The following Java code demonstrates how to create an array, initialize it, and iterate over its elements:</p>
+    
+    <pre><code>
+public class ArrayExample {
+    public static void main(String[] args) {
+        // Create an array of integers
+        int[] numbers = {1, 2, 3, 4, 5};
+        
+        // Print all elements in the array
+        System.out.println("Array elements:");
+        for (int number : numbers) {
+            System.out.println(number);
+        }
+        
+        // Access a specific element
+        int firstElement = numbers[0]; // Accessing the first element
+        System.out.println("The first element is: " + firstElement);
+    }
+}
+    </code></pre>
+    
+    <h2>Output:</h2>
+    <div class="output">
+        Array elements:<br>
+        1<br>
+        2<br>
+        3<br>
+        4<br>
+        5<br>
+        The first element is: 1
+    </div>
+    
+    <p>In the code above:</p>
+    <ul>
+        <li><code>int[] numbers = {1, 2, 3, 4, 5};</code> creates and initializes an array with five integers.</li>
+        <li>The <code>for-each</code> loop iterates over each element of the array and prints it.</li>
+        <li><code>numbers[0]</code> accesses the first element of the array.</li>
+    </ul>
+        
+	
+	<h1><u>Linked Lists</u></h1>
+	<p>A <strong>linked list</strong> is a dynamic collection of elements, where each element is a separate object, known as a node. Each node contains a value and a reference to the next node in the list.</p>
+	<p>Linked lists have the following characteristics:</p>
+	<ul>
+		<li><strong>Dynamic</strong>: The size of a linked list can be changed dynamically.</li>
+		<li><strong>Heterogeneous</strong>: A linked list can store elements of different data types.</li>
+		<li><strong>Insertion and Deletion</strong>: Elements can be inserted or deleted at any position in the list.</li>
+	</ul>
+	<h2>Java LinkedList Example with Output</h2>
+    
+    <p>A <code>LinkedList</code> in Java is a doubly-linked list implementation of the <code>List</code> and <code>Deque</code> interfaces. It allows for efficient insertions and deletions from both ends of the list.</p>
+    
+    <h4>Example: Basic LinkedList Operations</h4>
+    <p>The following Java code demonstrates how to create a <code>LinkedList</code>, add elements, and iterate over the list:</p>
+    
+    <pre><code>
+import java.util.LinkedList;<br>
+import java.util.List;<br><br>
+public class LinkedListExample {<br>
+    public static void main(String[] args) {<br>
+        // Create a LinkedList of Strings<br>
+        List&lt;String&gt; list = new LinkedList&lt;&gt;();<br>
+        <br>
+        // Add elements to the list<br>
+        list.add("First");<br>
+        list.add("Second");<br>
+        list.add("Third");<br>
+        <br>
+        // Print all elements in the list<br>
+        System.out.println("LinkedList elements:");<br>
+        for (String item : list) {<br>
+            System.out.println(item);<br>
+        }<br>
+        <br>
+        // Access a specific element<br>
+        String firstElement = list.get(0); // Accessing the first element<br>
+        System.out.println("The first element is: " + firstElement);<br>
+    }<br>
+}
+    </code></pre>
+    
+    <h2>Output:</h2>
+    <div class="output">
+        LinkedList elements:<br>
+        First<br>
+        Second<br>
+        Third<br>
+        The first element is: First
+    </div>
+    
+    <p>In the code above:</p>
+    <ul>
+        <li><code>List&lt;String&gt; list = new LinkedList&lt;&gt;();</code> creates a new LinkedList of Strings.</li>
+        <li><code>list.add("First");</code> adds elements to the LinkedList.</li>
+        <li>The <code>for-each</code> loop iterates over each element of the LinkedList and prints it.</li>
+        <li><code>list.get(0)</code> accesses the first element of the LinkedList.</li>
+    </ul>
+    
+	
+	<h1><u>Stacks</u></h1>
+	<p>A <strong>stack</strong> is a linear data structure that follows the Last-In-First-Out (LIFO) principle, meaning the last element added to the stack is the first one to be removed.</p>
+	<p>Stacks have the following characteristics:</p>
+	<ul>
+		<li><strong>LIFO</strong>: The last element added to the stack is the first one to be removed.</li>
+		<li><strong>Push and Pop</strong>: Elements can be added (pushed) or removed (popped) from the top of the stack.</li>
+	</ul>
+	<h4>Stack Example in Java</h4>
+    <pre><code>public class StackExample <br>
+	{<br>
+      public static void main(String[] args) <br>
+	  {<br>
+        Stack<Integer> stack = new Stack<>();<br>
+
+        // Push elements onto the stack<br>
+        stack.push(10);<br>
+        stack.push(20);<br>
+        stack.push(30);<br>
+
+        System.out.println("Stack: " + stack);<br>
+
+        // Pop elements from the stack<br>
+        int poppedElement = stack.pop();<br>
+        System.out.println("Popped element: " + poppedElement);<br>
+
+        System.out.println("Stack after pop: " + stack);<br>
+    }<br>
+}
+	</pre></code>
+	
+	<h2>Output</h2>
+	
+	<pre>
+Stack: [10, 20, 30]
+Popped element: 30
+Stack after pop: [10, 20]
+	</pre>
+	<h2><u>Queues</u></h2>
+	<p>A <strong>queue</strong> is a linear data structure that follows the First-In-First-Out (FIFO) principle, meaning the first element added to the queue is the first one to be removed.</p>
+	<p>Queues have the following characteristics:</p>
+	<ul>
+		<li><strong>FIFO</strong>: The first element added to the queue is the first one to be removed.</li>
+		<li><strong>Enqueue and Dequeue</strong>: Elements can be added (enqueued) or removed (dequeued) from the front of the queue.</li>
+	</ul>
+	<pre><code>
+	import java.util.LinkedList;<br>
+import java.util.Queue;<br>
+
+public class SimpleQueueExample<br>
+ {<br>
+    public static void main(String[] args)<br>
+	{<br>
+        // Create a queue of integers<br>
+        Queue<Integer> queue = new LinkedList<>();<br>
+
+        // Enqueue elements into the queue<br>
+        queue.offer(10);<br>
+        queue.offer(20);<br>
+        queue.offer(30);<br>
+        queue.offer(40);<br>
+
+        // Display the queue elements<br>
+        System.out.println("Queue after enqueuing elements: " + queue);<br>
+
+        // Dequeue an element from the queue<br>
+        Integer dequeuedElement = queue.poll();<br>
+        System.out.println("Dequeued Element: " + dequeuedElement);<br>
+
+        // Peek at the front element without removing it<br>
+        Integer frontElement = queue.peek();<br>
+        System.out.println("Front Element after dequeue: " + frontElement);<br>
+
+        // Display the queue elements after dequeue<br>
+        System.out.println("Queue after dequeuing an element: " + queue);<br>
+    }<br>
+	<h2>Output</h2>
+
+Queue after enqueuing elements: [10, 20, 30, 40]
+Dequeued Element: 10
+Front Element after dequeue: 20
+Queue after dequeuing an element: [20, 30, 40]
+}</pre></code>
+	<h1><u>Trees</u></h1>
+	<p>A <strong>tree</strong> is a hierarchical data structure, where each node has a value and zero or more child nodes.</p>
+	<p>Trees have the following characteristics:</p>
+	<ul>
+		<li><strong>Root Node</strong>: The topmost node in the tree.</li>
+		<li><strong>Child Nodes</strong>: The nodes that are directly below a node.</li>
+		<li><strong>Leaf Nodes</strong>: The nodes that have no child nodes.</li>
+	</ul>
+	<pre><code>public class BinaryTree {
+    // Root of the binary tree
+    TreeNode root;
+
+    // Constructor
+    public BinaryTree() {
+        root = null;
+    }
+
+    // Insert a new value into the tree
+    public void insert(int value) {
+        root = insertRec(root, value);
+    }
+
+    // Recursive method to insert a new value
+    private TreeNode insertRec(TreeNode root, int value) {
+        // If the tree is empty, create a new node
+        if (root == null) {
+            root = new TreeNode(value);
+            return root;
+        }
+
+        // Otherwise, recur down the tree
+        if (value < root.value) {
+            root.left = insertRec(root.left, value);
+        } else if (value > root.value) {
+            root.right = insertRec(root.right, value);
+        }
+
+        // Return the (unchanged) node pointer
+        return root;
+    }
+
+    // Search for a value in the tree
+    public boolean search(int value) {
+        return searchRec(root, value);
+    }
+
+    // Recursive method to search for a value
+    private boolean searchRec(TreeNode root, int value) {
+        // Base Cases: root is null or value is present at root
+        if (root == null) {
+            return false;
+        }
+        if (root.value == value) {
+            return true;
+        }
+
+        // Value is greater than root's value
+        if (value > root.value) {
+            return searchRec(root.right, value);
+        }
+
+        // Value is smaller than root's value
+        return searchRec(root.left, value);
+    }
+
+    // In-order traversal of the tree
+    public void inorder() {
+        inorderRec(root);
+        System.out.println();
+    }
+
+    // Recursive method for in-order traversal
+    private void inorderRec(TreeNode root) {
+        if (root != null) {
+            inorderRec(root.left);
+            System.out.print(root.value + " ");
+            inorderRec(root.right);
+        }
+    }
+
+    // Pre-order traversal of the tree
+    public void preorder() {
+        preorderRec(root);
+        System.out.println();
+    }
+
+    // Recursive method for pre-order traversal
+    private void preorderRec(TreeNode root) {
+        if (root != null) {
+            System.out.print(root.value + " ");
+            preorderRec(root.left);
+            preorderRec(root.right);
+        }
+    }
+
+    // Post-order traversal of the tree
+    public void postorder() {
+        postorderRec(root);
+        System.out.println();
+    }
+
+    // Recursive method for post-order traversal
+    private void postorderRec(TreeNode root) {
+        if (root != null) {
+            postorderRec(root.left);
+            postorderRec(root.right);
+            System.out.print(root.value + " ");
+        }
+    }
+
+    // Main method to test the binary tree implementation
+    public static void main(String[] args) {
+        BinaryTree tree = new BinaryTree();
+
+        // Insert nodes into the tree
+        tree.insert(50);
+        tree.insert(30);
+        tree.insert(20);
+        tree.insert(40);
+        tree.insert(70);
+        tree.insert(60);
+        tree.insert(80);
+
+        // Print different traversals of the tree
+        System.out.println("In-order traversal of the binary tree:");
+        tree.inorder(); // Output: 20 30 40 50 60 70 80
+
+        System.out.println("Pre-order traversal of the binary tree:");
+        tree.preorder(); // Output: 50 30 20 40 70 60 80
+
+        System.out.println("Post-order traversal of the binary tree:");
+        tree.postorder(); // Output: 20 40 30 60 80 70 50
+
+        // Search for values
+        System.out.println("Search for 40 in the tree: " + tree.search(40)); // Output: true
+        System.out.println("Search for 90 in the tree: " + tree.search(90)); // Output: false
+    }
+}</pre></code>
+<h1><b>Output</h1></b>
+<p>
+
+
+In-order traversal of the binary tree:<br>
+20 30 40 50 60 70 80<br>
+
+
+Pre-order traversal of the binary tree:<br>
+50 30 20 40 70 60 80<br>
+
+
+Post-order traversal of the binary tree:<br>
+20 40 30 60 80 70 50<br>
+
+
+
+Search for 40 in the tree: true<br>
+Search for 90 in the tree: false<br></p>
+	<h1><u>Graphs</u></h1>
+	<p>A <strong>graph</strong> is a non-linear data structure, where each node is connected to zero or more other nodes.</p>
+	<p>Graphs have the following characteristics:</p>
+	<ul>
+		<li><strong>Nodes</strong>: The vertices of the graph.</li>
+		<li><strong>Edges</strong>: The connections between nodes.</li>
+		<li><strong>Weighted and Unweighted</strong>: Graphs can be weighted (edges have weights) or unweighted (edges do not have weights).</li>
+	</ul>
+	
+</body>
+</html>

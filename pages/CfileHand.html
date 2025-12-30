@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C Programming Basics: File Handling</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>C Programming Basics: File Handling</h1>
+    <h2>File Handling</h2>
+    <p>In C programming, file handling is used to read and write data to files.</p>
+    <h3>Opening a File</h3>
+    <p>A file can be opened using the `fopen()` function, which returns a file pointer.</p>
+    <pre>
+        <code>
+FILE *fp;
+fp = fopen("example.txt", "w");
+        </code>
+    </pre>
+    <p>Example:</p>
+    <pre>
+        <code>
+#include&lt;stdio.h&gt;
+int main() {
+    FILE *fp;
+    fp = fopen("example.txt", "w");
+    if (fp == NULL) {
+        printf("The file is not opened. The program will now exit.");
+        exit(0);
+    } else {
+        printf("The file is opened successfully.");
+    }
+    return 0;
+}
+        </code>
+    </pre>
+    <p>Output:</p>
+    <pre>
+ <code>The file is opened successfully.</code>
+    </pre>
+    <h3>Writing to a File</h3>
+    <p>Data can be written to a file using the `fprintf()` function.</p>
+    <pre>
+        <code>
+fprintf(fp, "This is an example of writing to a file.");
+        </code>
+    </pre>
+    <p>Example:</p>
+    <pre>
+        <code>
+#include&lt;stdio.h&gt;
+int main() {
+    FILE *fp;
+    fp = fopen("example.txt", "w");
+    fprintf(fp, "This is an example of writing to a file.");
+    fclose(fp);
+    return 0;
+}
+        </code>
+    </pre>
+    <p>Output:</p>
+    <pre>
+  <code>This is an example of writing to a file.</code>
+    </pre>
+    <h3>Reading from a File</h3>
+    <p>Data can be read from a file using the `fscanf()` function.</p>
+    <pre>
+        <code>
+fscanf(fp, "%s", str);
+        </code>
+    </pre>
+    <p>Example:</p>
+    <pre>
+        <code>
+#include&lt;stdio.h&gt;
+int main() {
+    FILE *fp;
+    char str[50];
+    fp = fopen("example.txt", "r");
+    fscanf(fp, "%s", str);
+    printf("%s", str);
+    fclose(fp);
+    return 0;
+}
+        </code>
+    </pre>
+    <p>Output:</p>
+    <pre>
+  <code>This is an example of writing to a file.</code>
+    </pre>
+    <h3>Closing a File</h3>
+    <p>A file can be closed using the `fclose()` function.</p>
+    <pre>
+        <code>
+fclose(fp);
+        </code>
+    </pre>
+    <p>Example:</p>
+    <pre>
+        <code>
+#include&lt;stdio.h&gt;
+int main() {
+    FILE *fp;
+    fp = fopen("example.txt", "w");
+    fclose(fp);
+    return 0;
+}
+        </code>
+    </pre>
+    <p>Output:</p>
+    <pre>
+ <code>The file is closed successfully.</code>
+    </pre>
+    <h3>Appending to a File</h3>
+    <p>Data can be appended to a file using the "a" mode in the `fopen()` function.</p>
+    <pre>
+        <code>
+fp = fopen("example.txt", "a");
+        </code>
+    </pre>
+    <p>Example:</p>
+    <pre>
+        <code>
+
+#include&lt;stdio.h&gt;
+int main() {
+    FILE *fp;
+    fp = fopen("example.txt", "a");
+    fprintf(fp, "\nThis is an example of appending to a file.");
+    fclose(fp);
+    return 0;
+}
+        </code>
+    </pre>
+    <p>Output:</p>
+    <pre>
+<code>This is an example of writing to a file.
+This is an example of appending to a file.</code>
+    </pre>
+    <h3>File Pointer Operations</h3>
+    <p>The file pointer can be moved to different positions in the file using the `fseek()` function.</p>
+    <pre>
+        <code>
+fseek(fp, 0, SEEK_END);
+        </code>
+    </pre>
+    <p>Example:</p>
+    <pre>
+        <code>
+    #include&lt;stdio.h&gt;
+    int main() {
+    FILE *fp;
+    char str[50];
+    int length;
+    fp = fopen("example.txt", "r");
+    fseek(fp, 0, SEEK_END);
+    length = ftell(fp);
+    fseek(fp, 0, SEEK_SET);
+    fscanf(fp, "%s", str);
+    printf("The length of the file is %d characters.", length);
+    printf("\nThe first word in the file is %s.", str);
+    fclose(fp);
+    return 0;
+}
+        </code>
+    </pre>
+    <p>Output:</p>
+    <pre>
+<code>The length of the file is 52 characters.
+The first word in the file is This.</code>
+    </pre>
+</body>
+</html>
+

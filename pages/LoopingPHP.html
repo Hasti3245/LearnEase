@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PHP Looping Structures</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>PHP Looping Structures</h1>
+    <p>Looping structures in PHP are used to execute a block of code repeatedly until a specified condition is met. They are essential for tasks that require repetitive operations, such as iterating over arrays or executing code a fixed number of times. PHP supports several types of loops, each suited for different scenarios.</p>
+
+    <h2>1. For Loop</h2>
+    <p>The `for` loop is a control structure that allows you to run a block of code a specific number of times. It is typically used when the number of iterations is known beforehand. The `for` loop consists of three main parts:</p>
+    <ul>
+        <li><strong>Initialization:</strong> This sets the starting point of the loop. It is executed once before the loop begins.</li>
+        <li><strong>Condition:</strong> This is evaluated before each iteration. If the condition is true, the loop continues; if false, the loop ends.</li>
+        <li><strong>Increment/Decrement:</strong> This updates the loop variable after each iteration.</li>
+    </ul>
+
+    <h3>Example of a For Loop</h3>
+    <pre><code>&lt;?php
+// The for loop structure
+for ($i = 0; $i < 5; $i++) {
+    echo "Iteration " . $i . "&lt;br&gt;";
+}
+?&gt;</code></pre>
+    <p><strong>Output:</strong></p>
+    <pre><code>Iteration 0
+Iteration 1
+Iteration 2
+Iteration 3
+Iteration 4</code></pre>
+
+    <h3>Explanation</h3>
+    <p>In the example above:
+    <ul>
+        <li><strong>Initialization:</strong> `$i = 0` sets the starting value of `$i` to 0.</li>
+        <li><strong>Condition:</strong> `$i < 5` checks if `$i` is less than 5. If true, the loop body executes.</li>
+        <li><strong>Increment:</strong> `$i++` increases the value of `$i` by 1 after each iteration.</li>
+    </ul>
+    This loop will execute five times, outputting the current iteration count each time.</p>
+
+    <h2>2. While Loop</h2>
+    <p>The `while` loop is used when you need to execute a block of code as long as a condition remains true. Unlike the `for` loop, the `while` loop does not have a built-in mechanism for initialization or increment. Instead, you must manage these aspects manually within the loop body.</p>
+    
+    <h3>Example of a While Loop</h3>
+    <pre><code>&lt;?php
+$i = 0;
+while ($i < 5) {
+    echo "Iteration " . $i . "&lt;br&gt;";
+    $i++;
+}
+?&gt;</code></pre>
+    <p><strong>Output:</strong></p>
+    <pre><code>Iteration 0
+Iteration 1
+Iteration 2
+Iteration 3
+Iteration 4</code></pre>
+
+    <h3>Explanation</h3>
+    <p>In this example:
+    <ul>
+        <li><strong>Initialization:</strong> `$i = 0` sets the starting value of `$i` to 0.</li>
+        <li><strong>Condition:</strong> `$i < 5` is evaluated before each loop iteration. If true, the loop executes.</li>
+        <li><strong>Increment:</strong> `$i++` is included within the loop body to ensure `$i` increases and eventually causes the condition to become false, ending the loop.</li>
+    </ul>
+    This loop will also execute five times, similar to the `for` loop example.</p>
+
+    <h2>3. Do-While Loop</h2>
+    <p>The `do-while` loop is similar to the `while` loop, but with a key difference: the code block is executed at least once before the condition is checked. This makes the `do-while` loop useful for scenarios where the code needs to run at least one time regardless of the condition.</p>
+    
+    <h3>Example of a Do-While Loop</h3>
+    <pre><code>&lt;?php
+$i = 0;
+do {
+    echo "Iteration " . $i . "&lt;br&gt;";
+    $i++;
+} while ($i < 5);
+?&gt;</code></pre>
+    <p><strong>Output:</strong></p>
+    <pre><code>Iteration 0
+Iteration 1
+Iteration 2
+Iteration 3
+Iteration 4</code></pre>
+
+    <h3>Explanation</h3>
+    <p>In this example:
+    <ul>
+        <li><strong>Initialization:</strong> `$i = 0` initializes `$i` before the loop starts.</li>
+        <li><strong>Code Block:</strong> The code within the `do` block executes first, before the condition is checked.</li>
+        <li><strong>Condition:</strong> `$i < 5` is checked after the code block executes. If true, the loop continues; otherwise, it ends.</li>
+    </ul>
+    This loop will execute the code block at least once, even if the initial condition were false (e.g., `$i = 5`).</p>
+
+    <h2>4. Foreach Loop</h2>
+    <p>The `foreach` loop is specifically designed for iterating over arrays. It simplifies the process of accessing each element in an array without the need for manual indexing. The `foreach` loop is ideal for processing each item in an array or object.</p>
+    
+    <h3>Example of a Foreach Loop</h3>
+    <pre><code>&lt;?php
+$fruits = array("apple", "banana", "orange");
+foreach ($fruits as $fruit) {
+    echo $fruit . "&lt;br&gt;";
+}
+?&gt;</code></pre>
+    <p><strong>Output:</strong></p>
+    <pre><code>apple
+banana
+orange</code></pre>
+
+    <h3>Explanation</h3>
+    <p>In this example:
+    <ul>
+        <li><strong>Array:</strong> `$fruits` is an array containing three elements.</li>
+        <li><strong>Loop Structure:</strong> `foreach ($fruits as $fruit)` iterates over each element in the `$fruits` array, assigning the current value to the variable `$fruit` during each iteration.</li>
+        <li><strong>Code Block:</strong> The code block outputs the current fruit's name.</li>
+    </ul>
+    This loop processes each element in the array, outputting each fruit name in turn.</p>
+
+    <footer>
+        <p>For more information on PHP looping structures, refer to the <a href="https://www.php.net/manual/en/control-structures.foreach.php" target="_blank">PHP Manual</a>.</p>
+    </footer>
+</body>
+</html>

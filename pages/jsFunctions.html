@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Functions</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>JavaScript Functions</h1>
+    <p>This page demonstrates the function concepts in JavaScript.</p>
+
+    <h2>Declaring Functions</h2>
+    <p>In JavaScript, you can declare functions using the <code>function</code> keyword.</p>
+    <p>For example:</p>
+    <code>function greet(name) { console.log('Hello, ' + name + '!'); }</code>
+    <p>Output:</p>
+    <code>greet('John Doe');</code>
+    <p>Console output: <code>Hello, John Doe!</code></p>
+
+    <h2>Function Arguments</h2>
+    <p>Functions can take arguments, which are values passed to the function when it is called.</p>
+    <p>For example:</p>
+    <code>function add(x, y) { return x + y; }</code>
+    <p>Output:</p>
+    <code>console.log(add(2, 3));</code>
+    <p>Console output: <code>5</code></p>
+
+    <h2>Return Values</h2>
+    <p>Functions can return values, which can be used in the calling code.</p>
+    <p>For example:</p>
+    <code>function getFullName(firstName, lastName) { return firstName + ' ' + lastName; }</code>
+    <p>Output:</p>
+    <code>console.log(getFullName('John', 'Doe'));</code>
+    <p>Console output: <code>John Doe</code></p>
+
+    <h2>Anonymous Functions</h2>
+    <p>Anonymous functions are functions that are declared without a name.</p>
+    <p>For example:</p>
+    <code>var greet = function(name) { console.log('Hello, ' + name + '!'); }</code>
+    <p>Output:</p>
+    <code>greet('John Doe');</code>
+    <p>Console output: <code>Hello, John Doe!</code></p>
+
+    <h2>Arrow Functions</h2>
+    <p>Arrow functions are a concise way to declare functions.</p>
+    <p>For example:</p>
+    <code>var add = (x, y) => x + y;</code>
+    <p>Output:</p>
+    <code>console.log(add(2, 3));</code>
+    <p>Console output: <code>5</code></p>
+
+    <h2>Higher-Order Functions</h2>
+    <p>Higher-order functions are functions that take other functions as arguments or return functions as output.</p>
+    <p>For example:</p>
+    <code>function double(x) { return x * 2; }</code>
+    <code>function triple(x) { return x * 3; }</code>
+    <code>function apply(func, x) { return func(x); }</code>
+    <p>Output:</p>
+    <code>console.log(apply(double, 5));</code>
+    <p>Console output: <code>10</code></p>
+    <code>console.log(apply(triple, 5));</code>
+    <p>Console output: <code>15</code></p>
+  </div>
+
+  <script>
+    // Declaring Functions
+    function greet(name) { console.log('Hello, ' + name + '!'); }
+    greet('John Doe');
+
+    // Function Arguments
+    function add(x, y) { return x + y; }
+    console.log(add(2, 3));
+
+    // Return Values
+    function getFullName(firstName, lastName) { return firstName + ' ' + lastName; }
+    console.log(getFullName('John', 'Doe'));
+
+    // Anonymous Functions
+    var greet = function(name) { console.log('Hello, ' + name + '!'); }
+    greet('John Doe');
+
+    // Arrow Functions
+    var add = (x, y) => x + y;
+    console.log(add(2, 3));
+
+    // Higher-Order Functions
+    function double(x) { return x * 2; }
+    function triple(x) { return x * 3; }
+    function apply(func, x) { return func(x); }
+    console.log(apply(double, 5));
+    console.log(apply(triple, 5));
+  </script>
+</body>
+</html>

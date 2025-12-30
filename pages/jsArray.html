@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Arrays</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>JavaScript Arrays</h1>
+    <p>This page demonstrates the array concepts in JavaScript.</p>
+
+    <h2>Types of Arrays</h2>
+    <p>There are two types of arrays in JavaScript:</p>
+    <ul>
+      <li><strong>One-dimensional arrays</strong>: A one-dimensional array is a collection of values of the same type stored in a single variable.</li>
+      <li><strong>Multi-dimensional arrays</strong>: A multi-dimensional array is an array of arrays.</li>
+    </ul>
+
+    <h2>One-dimensional Arrays</h2>
+    <p>A one-dimensional array is a collection of values of the same type stored in a single variable.</p>
+    <p>For example:</p>
+    <code>
+      var numbers = [1, 2, 3, 4, 5];
+    </code>
+    <p>Output:</p>
+    <code>[1, 2, 3, 4, 5]</code>
+
+    <h2>Multi-dimensional Arrays</h2>
+    <p>A multi-dimensional array is an array of arrays.</p>
+    <p>For example:</p>
+    <code>
+      var matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]];
+    </code>
+    <p>Output:</p>
+    <code>[[1, 2, 3], [4, 5, 6], [7, 8, 9]]</code>
+
+    <h2>Array Methods</h2>
+    <p>JavaScript arrays have several built-in methods that can be used to manipulate the array.</p>
+    <p>For example:</p>
+    <code>
+      var numbers = [1, 2, 3, 4, 5];
+      numbers.push(6); // Add an element to the end of the array
+      console.log(numbers); // Output: [1, 2, 3, 4, 5, 6]
+    </code>
+
+    <p>For example:</p>
+    <code>
+      var numbers = [1, 2, 3, 4, 5];
+      numbers.pop(); // Remove the last element from the array
+      console.log(numbers); // Output: [1, 2, 3, 4]
+    </code>
+
+    <p>For example:</p>
+    <code>
+      var numbers = [1, 2, 3, 4, 5];
+      numbers.shift(); // Remove the first element from the array
+      console.log(numbers); // Output: [2, 3, 4, 5]
+    </code>
+
+    <p>For example:</p>
+    <code>
+      var numbers = [1, 2, 3, 4, 5];
+      numbers.unshift(0); // Add an element to the beginning of the array
+      console.log(numbers); // Output: [0, 1, 2, 3, 4, 5]
+    </code>
+
+    <p>For example:</p>
+    <code>
+      var numbers = [1, 2, 3, 4, 5];
+      numbers.splice(2, 1); // Remove an element from the array
+      console.log(numbers); // Output: [1, 2, 4, 5]
+    </code>
+
+    <p>For example:</p>
+    <code>
+      var numbers = [1, 2, 3, 4, 5];
+      numbers.sort(); // Sort the array in ascending order
+      console.log(numbers); // Output: [1, 2, 3, 4, 5]
+    </code>
+
+    <p>For example:</p>
+    <code>
+      var numbers = [1, 2, 3, 4, 5];
+      numbers.reverse(); // Reverse the order of the array
+      console.log(numbers); // Output: [5, 4, 3, 2, 1]
+    </code>
+  </div>
+
+  <script>
+    // One-dimensional Arrays
+    var numbers = [1, 2, 3, 4, 5];
+    console.log(numbers);
+
+    // Multi-dimensional Arrays
+    var matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]];
+    console.log(matrix);
+
+    // Array Methods
+    var numbers = [1, 2, 3, 4, 5];
+    numbers.push(6);
+    console.log(numbers);
+
+    var numbers = [1, 2, 3, 4, 5];
+    numbers.pop();
+    console.log(numbers);
+
+    var numbers = [1, 2, 3, 4, 5];
+    numbers.shift();
+    console.log(numbers);
+
+    var numbers = [1, 2, 3, 4, 5];
+    numbers.unshift(0);
+    console.log(numbers);
+
+    var numbers = [1, 2, 3, 4, 5];
+    numbers.splice(2, 1);
+    console.log(numbers);
+
+    var numbers = [1, 2, 3, 4, 5];
+    numbers.sort();
+    console.log(numbers);
+
+    var numbers = [1, 2, 3, 4, 5];
+    numbers.reverse();
+    console.log(numbers);
+  </script>
+</body>
+</html>

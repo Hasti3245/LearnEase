@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PHP Arrays</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>PHP Arrays</h1>
+    <p>Arrays are fundamental data structures in PHP, enabling you to store multiple values in a single variable. PHP arrays are versatile and can be used to store different types of data in a structured way. Arrays in PHP can be indexed, associative, or multidimensional, each serving distinct purposes.</p>
+
+    <h2>1. Indexed Arrays</h2>
+    <p>An indexed array is an array where each element is assigned a numeric index. By default, the index starts at 0 and increments by 1 for each subsequent element. Indexed arrays are particularly useful for managing lists of items where the order is important.</p>
+    
+    <h3>Creating Indexed Arrays</h3>
+    <p>Indexed arrays can be created using the `array()` function or the short array syntax `[]`. Both methods are functionally equivalent, but the short syntax is more concise and preferred in modern PHP code.</p>
+    
+    <h3>Example of Indexed Array</h3>
+    <pre><code>&lt;?php
+// Using the array() function
+$fruits = array("apple", "banana", "orange");
+
+// Using short array syntax
+$fruits = ["apple", "banana", "orange"];
+
+// Accessing elements
+echo $fruits[0] . "&lt;br&gt;"; // outputs "apple"
+echo $fruits[1] . "&lt;br&gt;"; // outputs "banana"
+echo $fruits[2] . "&lt;br&gt;"; // outputs "orange"
+?&gt;</code></pre>
+    <p><strong>Output:</strong></p>
+    <pre><code>apple
+banana
+orange</code></pre>
+
+    <h3>Modifying Indexed Arrays</h3>
+    <p>You can modify elements in an indexed array by accessing them through their index and assigning new values. You can also add new elements to the array by specifying a new index.</p>
+    
+    <h3>Example of Modifying Indexed Array</h3>
+    <pre><code>&lt;?php
+$fruits = ["apple", "banana", "orange"];
+
+// Modifying an existing element
+$fruits[1] = "blueberry";
+
+// Adding a new element
+$fruits[] = "grape";
+
+// Output the modified array
+foreach ($fruits as $fruit) {
+    echo $fruit . "&lt;br&gt;";
+}
+?&gt;</code></pre>
+    <p><strong>Output:</strong></p>
+    <pre><code>apple
+blueberry
+orange
+grape</code></pre>
+
+    <h2>2. Associative Arrays</h2>
+    <p>An associative array is an array where each element is identified by a named key rather than a numeric index. This type of array allows you to associate specific values with descriptive keys, making it easier to access elements based on meaningful names rather than indices.</p>
+    
+    <h3>Creating Associative Arrays</h3>
+    <p>Associative arrays are created by specifying key-value pairs. The keys can be strings or integers, and the values can be of any data type.</p>
+    
+    <h3>Example of Associative Array</h3>
+    <pre><code>&lt;?php
+// Using the array() function
+$person = array("name" => "John", "age" => 30, "city" => "New York");
+
+// Using short array syntax
+$person = ["name" => "John", "age" => 30, "city" => "New York"];
+
+// Accessing elements by key
+echo $person["name"] . "&lt;br&gt;"; // outputs "John"
+echo $person["age"] . "&lt;br&gt;"; // outputs 30
+echo $person["city"] . "&lt;br&gt;"; // outputs "New York"
+?&gt;</code></pre>
+    <p><strong>Output:</strong></p>
+    <pre><code>John
+30
+New York</code></pre>
+
+    <h3>Modifying Associative Arrays</h3>
+    <p>Similar to indexed arrays, you can modify the values in an associative array by accessing them through their keys and assigning new values. You can also add new key-value pairs to the array.</p>
+    
+    <h3>Example of Modifying Associative Array</h3>
+    <pre><code>&lt;?php
+$person = ["name" => "John", "age" => 30, "city" => "New York"];
+
+// Modifying an existing value
+$person["age"] = 31;
+
+// Adding a new key-value pair
+$person["occupation"] = "Engineer";
+
+// Output the modified associative array
+foreach ($person as $key => $value) {
+    echo "$key: $value&lt;br&gt;";
+}
+?&gt;</code></pre>
+    <p><strong>Output:</strong></p>
+    <pre><code>name: John
+age: 31
+city: New York
+occupation: Engineer</code></pre>
+
+    <h2>3. Multidimensional Arrays</h2>
+    <p>A multidimensional array is an array that contains one or more arrays. This type of array allows you to create complex data structures, such as matrices or tables, where each element is itself an array. Multidimensional arrays are useful for managing data that has multiple levels of organization.</p>
+    
+    <h3>Creating Multidimensional Arrays</h3>
+    <p>Multidimensional arrays can be created by nesting arrays within arrays. The syntax involves using multiple levels of `array()` function calls or short array syntax.</p>
+    
+    <h3>Example of Multidimensional Array</h3>
+    <pre><code>&lt;?php
+// Using the array() function
+$students = array(
+    array("name" => "John", "age" => 20),
+    array("name" => "Jane", "age" => 22),
+    array("name" => "Bob", "age" => 25)
+);
+
+// Using short array syntax
+$students = [
+    ["name" => "John", "age" => 20],
+    ["name" => "Jane", "age" => 22],
+    ["name" => "Bob", "age" => 25]
+];
+
+// Accessing elements in a multidimensional array
+echo $students[0]["name"] . "&lt;br&gt;"; // outputs "John"
+echo $students[1]["age"] . "&lt;br&gt;"; // outputs 22
+echo $students[2]["name"] . "&lt;br&gt;"; // outputs "Bob"
+?&gt;</code></pre>
+    <p><strong>Output:</strong></p>
+    <pre><code>John
+22
+Bob</code></pre>
+
+    <h3>Iterating Through Multidimensional Arrays</h3>
+    <p>To iterate through a multidimensional array, you can use nested loops. This allows you to access each element at every level of the array.</p>
+    
+    <h3>Example of Iterating Through Multidimensional Array</h3>
+    <pre><code>&lt;?php
+$students = [
+    ["name" => "John", "age" => 20],
+    ["name" => "Jane", "age" => 22],
+    ["name" => "Bob", "age" => 25]
+];
+
+// Iterate through each student
+foreach ($students as $student) {
+    foreach ($student as $key => $value) {
+        echo "$key: $value &lt;br&gt;";
+    }
+    echo "&lt;br&gt;";
+}
+?&gt;</code></pre>
+    <p><strong>Output:</strong></p>
+    <pre><code>name: John
+age: 20
+
+name: Jane
+age: 22
+
+name: Bob
+age: 25</code></pre>
+
+    <h2>Additional Array Functions</h2>
+    <p>PHP offers a variety of built-in functions to manipulate and work with arrays. These functions provide useful tools for managing array elements, performing searches, and modifying arrays.</p>
+    
+    <h3>Common Array Functions</h3>
+    <ul>
+        <li><strong>count()</strong>: Returns the number of elements in an array.</li>
+        <li><strong>in_array()</strong>: Checks if a value exists in an array.</li>
+        <li><strong>array_merge()</strong>: Merges one or more arrays into a single array.</li>
+        <li><strong>array_search()</strong>: Searches for a value in an array and returns the corresponding key.</li>
+        <li><strong>sort()</strong>: Sorts an array in ascending order.</li>
+        <li><strong>rsort()</strong>: Sorts an array in descending order.</li>
+    </ul>
+
+    <h3>Examples of Array Functions</h3>
+    <pre><code>&lt;?php
+// Indexed Array
+$fruits = ["apple", "banana", "orange"];
+
+// Count the number of elements
+echo "Number of fruits: " . count($fruits) . "&lt;br&gt;";
+
+// Check if an element exists in the array
+if (in_array("banana", $fruits)) {
+    echo "Banana is in the array.&lt;br&gt;";
+}
+
+// Merge two arrays
+$moreFruits = ["mango", "pineapple"];
+$allFruits = array_merge($fruits, $moreFruits);
+echo "All fruits: ";
+print_r($allFruits);
+
+// Search for a value in an array
+$key = array_search("orange", $fruits);
+echo "&lt;br&gt;Key of 'orange': " . $key;
+
+// Sort an array
+sort($fruits);
+echo "&lt;br&gt;Sorted fruits: ";
+print_r($fruits);
+?&gt;</code></pre>
+    <p><strong>Output:</strong></p>
+    <pre><code>Number of fruits: 3
+Banana is in the array.
+All fruits: Array
+(
+    [0] => apple
+    [1] => banana
+    [2] => orange
+    [3] => mango
+    [4] => pineapple
+)
+Key of 'orange': 2
+Sorted fruits: Array
+(
+    [0] => apple
+    [1] => banana
+    [2] => orange
+)</code></pre>
+
+    
+</body>
+</html>

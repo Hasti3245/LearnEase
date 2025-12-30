@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PHP File Handling</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>PHP File Handling</h1>
+    <p>File handling is an essential part of programming, as it allows us to interact with files on the server. In PHP, file handling is crucial for tasks such as reading and writing data, uploading files, and managing file permissions.</p>
+
+    <h2>Types of File Handling</h2>
+    <p>In PHP, there are several types of file handling, including:</p>
+    <ul>
+        <li><b>Reading Files</b>: This involves reading the contents of a file into a PHP variable.</li>
+        <li><b>Writing Files</b>: This involves writing data to a file, either by overwriting the existing contents or appending to the end of the file.</li>
+        <li><b>Reading and Writing Files</b>: This involves both reading and writing to a file, often used for tasks such as updating a file or appending to a log file.</li>
+    </ul>
+
+    <h2>File Handling Functions</h2>
+    <p>PHP provides several file handling functions to help us interact with files, including:</p>
+    <ul>
+        <li><b>`file_get_contents()`</b>: This function reads the contents of a file into a PHP variable.</li>
+        <li><b>`file_put_contents()`</b>: This function writes data to a file, either by overwriting the existing contents or appending to the end of the file.</li>
+        <li><b>`fopen()`</b>: This function opens a file in a specific mode, such as read or write mode.</li>
+        <li><b>`fclose()`</b>: This function closes a file that was previously opened with `fopen()`.</li>
+    </ul>
+
+    <h2>Reading a File</h2>
+    <p>A common task in PHP is reading the contents of a file into a PHP variable. This can be done using the `file_get_contents()` function.</p>
+    <pre><code>&lt;?php
+$filename = "example.txt";
+$content = file_get_contents($filename);
+echo $content;
+?&gt;</code></pre>
+    <p><b>Output:</b></p>
+    <pre>This is an example file.
+It has multiple lines.</pre>
+
+    <h2>Example: Reading a File with `file_get_contents()`</h2>
+    <p>Let's say we have a file called `example.txt` with the following contents:</p>
+    <pre>This is an example file.
+It has multiple lines.</pre>
+    <p>We can read the contents of this file using the `file_get_contents()` function:</p>
+    <pre><code>&lt;?php
+$filename = "example.txt";
+$content = file_get_contents($filename);
+echo $content;
+?&gt;</code></pre>
+    <p><b>Output:</b></p>
+    <pre>This is an example file.
+It has multiple lines.</pre>
+
+    <h2>Writing to a File</h2>
+    <p>Another common task in PHP is writing data to a file. This can be done using the `file_put_contents()` function.</p>
+    <pre><code>&lt;?php
+$filename = "example.txt";
+$content = "This is a new line.";
+file_put_contents($filename, $content, FILE_APPEND);
+?&gt;</code></pre>
+    <p><b>Output:</b></p>
+    <pre>This is an example file.
+It has multiple lines.
+This is a new line.</pre>
+
+    <h2>Example: Writing to a File with `file_put_contents()`</h2>
+    <p>Let's say we want to append a new line to the `example.txt` file:</p>
+    <pre><code>&lt;?php
+$filename = "example.txt";
+$content = "This is a new line.";
+file_put_contents($filename, $content, FILE_APPEND);
+?&gt;</code></pre>
+    <p><b>Output:</b></p>
+    <pre>This is an example file.
+It has multiple lines.
+This is a new line.</pre>
+
+    <h2>Reading and Writing to a File</h2>
+    <p>Sometimes, we need to both read and write to a file. This can be done by first opening the file in read/write mode and then performing the desired operations.</p>
+    <pre><code>&lt;?php
+$filename = "example.txt";
+
+// Open the file for reading and writing
+$file = fopen($filename, "r+");
+if ($file) {
+    // Read the current contents
+    $content = fread($file, filesize($filename));
+    echo "Current contents: " . $content;
+
+    // Move the file pointer to the end
+    fseek($file, 0, SEEK_END);
+
+    // Write new content
+    $newContent = "This is an appended line.";
+    fwrite($file, "\n" . $newContent);
+
+    // Close the file
+    fclose($file);
+} else {
+    echo "Error opening the file.";
+}
+?&gt;</code></pre>
+    <p><b>Output:</b></p>
+    <pre>Current contents: This is an example file.
+It has multiple lines.
+This is an appended line.</pre>
+
+</body>
+</html>

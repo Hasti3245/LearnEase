@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Data Structures</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Python Data Structures</h1>
+    
+    <h2>Introduction to Python Data Structures</h2>
+    <p>Data structures are fundamental to programming as they allow you to store, organize, and manipulate data efficiently. Python provides several built-in data structures, including lists, tuples, sets, and dictionaries. Understanding these data structures is crucial for writing effective and optimized Python code.</p>
+
+    <h2>Step 1: Lists</h2>
+    <p>Lists are one of the most versatile data structures in Python. They are ordered, mutable, and can contain elements of different data types. Lists are defined using square brackets and elements are separated by commas.</p>
+    <p>Example of using lists:</p>
+    <pre><code># List example
+fruits = ["apple", "banana", "cherry"]
+
+# Accessing elements
+print(fruits[0])  # Output: apple
+
+# Adding elements
+fruits.append("date")
+
+# Removing elements
+fruits.remove("banana")
+
+# Iterating over a list
+for fruit in fruits:
+    print(fruit)
+</code></pre>
+    <p>Save this code in a file named <code>lists.py</code> and run it to see how lists work.</p>
+
+    <h2>Step 2: Tuples</h2>
+    <p>Tuples are similar to lists but are immutable, meaning once created, their elements cannot be modified. Tuples are defined using parentheses.</p>
+    <p>Example of using tuples:</p>
+    <pre><code># Tuple example
+coordinates = (10, 20)
+
+# Accessing elements
+print(coordinates[0])  # Output: 10
+
+# Tuples cannot be changed
+# coordinates[1] = 30  # This will raise an error
+
+# Iterating over a tuple
+for coordinate in coordinates:
+    print(coordinate)
+</code></pre>
+    <p>Save this code in a file named <code>tuples.py</code> and run it to understand how tuples work.</p>
+
+    <h2>Step 3: Sets</h2>
+    <p>Sets are collections of unique elements that are unordered. They are useful for operations that involve membership tests, removing duplicates, and mathematical operations like union and intersection.</p>
+    <p>Example of using sets:</p>
+    <pre><code># Set example
+numbers = {1, 2, 3, 4, 5}
+
+# Adding elements
+numbers.add(6)
+
+# Removing elements
+numbers.discard(4)
+
+# Set operations
+other_numbers = {4, 5, 6, 7}
+print(numbers.union(other_numbers))  # Union
+print(numbers.intersection(other_numbers))  # Intersection
+print(numbers.difference(other_numbers))  # Difference
+</code></pre>
+    <p>Save this code in a file named <code>sets.py</code> and run it to see how sets operate.</p>
+
+    <h2>Step 4: Dictionaries</h2>
+    <p>Dictionaries are collections of key-value pairs. They are unordered, mutable, and indexed by keys, which must be unique. Dictionaries are defined using curly braces with key-value pairs separated by colons.</p>
+    <p>Example of using dictionaries:</p>
+    <pre><code># Dictionary example
+student = {
+    "name": "Alice",
+    "age": 21,
+    "courses": ["Math", "Computer Science"]
+}
+
+# Accessing values
+print(student["name"])  # Output: Alice
+
+# Adding or updating values
+student["grade"] = "A"
+
+# Removing a key-value pair
+del student["age"]
+
+# Iterating over a dictionary
+for key, value in student.items():
+    print(f"{key}: {value}")
+</code></pre>
+    <p>Save this code in a file named <code>dictionaries.py</code> and run it to explore dictionaries.</p>
+
+    <h2>Conclusion</h2>
+    <p>Understanding and using Python s built-in data structures lists, tuples, sets, and dictionaries will help you manage and manipulate data efficiently. Each data structure has its own characteristics and use cases, so choose the appropriate one based on your needs. Continue to experiment with these data structures to deepen your understanding and enhance your programming skills!</p>
+</body>
+</html>

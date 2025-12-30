@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Control Structures</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>JavaScript Control Structures</h1>
+    <p>This page demonstrates the control structures in JavaScript.</p>
+
+    <h2>If-Else Statements</h2>
+    <p>The if-else statement is used to execute a block of code if a condition is true.</p>
+    <p>For example:</p>
+    <code>
+      if (x > 10) {
+        console.log("x is greater than 10");
+      } else {
+        console.log("x is less than or equal to 10");
+      }
+    </code>
+    <p>Output:</p>
+    <code>x is greater than 10</code>
+
+    <h2>Switch Statements</h2>
+    <p>The switch statement is used to execute a block of code based on the value of a variable.</p>
+    <p>For example:</p>
+    <code>
+      switch (day) {
+        case "Monday":
+          console.log("Today is Monday");
+          break;
+        case "Tuesday":
+          console.log("Today is Tuesday");
+          break;
+        default:
+          console.log("Today is not Monday or Tuesday");
+      }
+    </code>
+    <p>Output:</p>
+    <code>Today is Monday</code>
+
+    <h2>For Loops</h2>
+    <p>The for loop is used to execute a block of code repeatedly for a specified number of times.</p>
+    <p>For example:</p>
+    <code>
+      for (var i = 0; i < 5; i++) {
+        console.log(i);
+      }
+    </code>
+    <p>Output:</p>
+    <code>0 1 2 3 4</code>
+
+    <h2>While Loops</h2>
+    <p>The while loop is used to execute a block of code repeatedly while a condition is true.</p>
+    <p>For example:</p>
+    <code>
+      var i = 0;
+      while (i < 5) {
+        console.log(i);
+        i++;
+      }
+    </code>
+    <p>Output:</p>
+    <code>0 1 2 3 4</code>
+
+    <h2>Do-While Loops</h2>
+    <p>The do-while loop is used to execute a block of code repeatedly while a condition is true.</p>
+    <p>For example:</p>
+    <code>
+      var i = 0;
+      do {
+        console.log(i);
+        i++;
+      } while (i < 5);
+    </code>
+    <p>Output:</p>
+    <code>0 1 2 3 4</code>
+
+    <h2>Break and Continue Statements</h2>
+    <p>The break statement is used to exit a loop or switch statement.</p>
+    <p>The continue statement is used to skip the current iteration of a loop.</p>
+    <p>For example:</p>
+    <code>
+      for (var i = 0; i < 5; i++) {
+        if (i == 3) {
+          break;
+        }
+        console.log(i);
+      }
+    </code>
+    <p>Output:</p>
+    <code>0 1 2</code>
+
+    <p>For example:</p>
+    <code>
+      for (var i = 0; i < 5; i++) {
+        if (i == 3) {
+          continue;
+        }
+        console.log(i);
+      }
+    </code>
+    <p>Output:</p>
+    <code>0 1 2 4</code>
+  </div>
+
+  <script>
+    // If-Else Statements
+    var x = 15;
+    if (x > 10) {
+      console.log("x is greater than 10");
+    } else {
+      console.log("x is less than or equal to 10");
+    }
+
+    // Switch Statements
+    var day = "Monday";
+    switch (day) {
+      case "Monday":
+        console.log("Today is Monday");
+        break;
+      case "Tuesday":
+        console.log("Today is Tuesday");
+        break;
+      default:
+        console.log("Today is not Monday or Tuesday");
+    }
+
+    // For Loops
+    for (var i = 0; i < 5; i++) {
+      console.log(i);
+    }
+
+    // While Loops
+    var i = 0;
+    while (i < 5) {
+      console.log(i);
+      i++;
+    }
+
+    // Do-While Loops
+    var i = 0;
+    do {
+      console.log(i);
+      i++;
+    } while (i < 5);
+
+    // Break and Continue Statements
+    for (var i = 0; i < 5; i++) {
+      if (i == 3) {
+        break;
+      }
+      console.log(i);
+    }
+
+    for (var i = 0; i < 5; i++) {
+      if (i == 3) {
+        continue;
+      }
+      console.log(i);
+    }
+  </script>
+</body>
+</html>

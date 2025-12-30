@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C Programming Basics: If-Else and Looping Structures</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>C Programming Basics: If-Else and Looping Structures</h1>
+    <h2>If-Else Statements</h2>
+    <p>An if-else statement is used to execute a block of code if a certain condition is true, and another block of code if the condition is false.</p>
+    <pre>
+        <code>
+if (condition) {
+    // code to be executed if condition is true
+} else {
+    // code to be executed if condition is false
+}
+        </code>
+    </pre>
+    <p>Example:</p>
+    <pre>
+        <code>
+int x = 10;
+if (x > 5) {
+    printf("x is greater than 5\n");
+} else {
+    printf("x is less than or equal to 5\n");
+}
+        </code>
+    </pre>
+    <p>Output:</p>
+    <pre>
+        <code>x is greater than 5</code>
+    </pre>
+    <h2>Looping Structures</h2>
+    <p>A loop is used to execute a block of code repeatedly for a specified number of times.</p>
+    <h3>For Loop</h3>
+    <p>A for loop is used to execute a block of code for a specified number of times.</p>
+    <pre>
+        <code>
+for (initialization; condition; increment) {
+    // code to be executed
+}
+        </code>
+    </pre>
+    <p>Example:</p>
+    <pre>
+        <code>
+for (int i = 0; i < 5; i++) {
+    printf("Hello, World! %d\n", i);
+}
+        </code>
+    </pre>
+    <p>Output:</p>
+    <pre>
+        <code>Hello, World! 0
+Hello, World! 1
+Hello, World! 2
+Hello, World! 3
+Hello, World! 4</code>
+    </pre>
+    <h3>While Loop</h3>
+    <p>A while loop is used to execute a block of code as long as a certain condition is true.</p>
+    <pre>
+        <code>
+while (condition) {
+    // code to be executed
+}
+        </code>
+    </pre>
+    <p>Example:</p>
+    <pre>
+        <code>
+int i = 0;
+while (i < 5) {
+    printf("Hello, World! %d\n", i);
+    i++;
+}
+        </code>
+    </pre>
+    <p>Output:</p>
+    <pre>
+        <code>Hello, World! 0
+Hello, World! 1
+Hello, World! 2
+Hello, World! 3
+Hello, World! 4</code>
+    </pre>
+    <h3>Do-While Loop</h3>
+    <p>A do-while loop is used to execute a block of code at least once, and then repeat the execution as long as a certain condition is true.</p>
+    <pre>
+        <code>
+do {
+    // code to be executed
+} while (condition);
+        </code>
+    </pre>
+    <p>Example:</p>
+    <pre>
+        <code>
+int i = 0;
+do {
+    printf("Hello, World! %d\n", i);
+    i++;
+} while (i < 5);
+        </code>
+    </pre>
+    <p>Output:</p>
+    <pre>
+        <code>Hello, World! 0
+Hello, World! 1
+Hello, World! 2
+Hello, World! 3
+Hello, World! 4</code>
+    </pre>
+</body>
+</html>

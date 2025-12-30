@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Exception and Error Handling in C++</title>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Exception and Error Handling in C++</h1>
+    
+    <h2>Theory</h2>
+    
+    <p>In C++, exception handling is used to manage errors and exceptions that occur during the execution of a program. The primary components of exception handling in C++ are:</p>
+    <ul>
+        <li><strong>try</strong>: A block of code where exceptions might occur.</li>
+        <li><strong>catch</strong>: A block of code that handles the exception thrown by the try block.</li>
+        <li><strong>throw</strong>: Used to throw an exception.</li>
+        <li><strong>finally</strong> (in other languages): There is no `finally` in C++, but resources can be managed with RAII (Resource Acquisition Is Initialization) principles.</li>
+    </ul>
+    
+    <h2>C++ Exception Handling Examples with Output</h2>
+    
+    <h3>1. Basic Exception Handling</h3>
+    <p>The following C++ code demonstrates basic exception handling using try, catch, and throw:</p>
+    
+    <pre><code>
+#include &lt;iostream&gt;
+
+using namespace std;
+
+void mightGoWrong() {
+    bool errorOccurred = true; // Simulate an error
+    if (errorOccurred) {
+        throw runtime_error("Something went wrong!");
+    }
+}
+
+int main() {
+    try {
+        mightGoWrong();
+    } catch (const runtime_error &e) {
+        cout &lt;&lt; "Caught an exception: " &lt;&lt; e.what() &lt;&lt; endl;
+    }
+
+    return 0;
+}
+    </code></pre>
+    
+    <h3>Output:</h3>
+    <div class="output">
+        Caught an exception: Something went wrong!
+    </div>
+    
+    <h3>2. Handling Multiple Exceptions</h3>
+    <p>The following C++ code demonstrates how to handle multiple exceptions:</p>
+    
+    <pre><code>
+#include &lt;iostream&gt;
+#include &lt;stdexcept&gt;
+
+using namespace std;
+
+void mightGoWrong(int n) {
+    if (n == 1) {
+        throw runtime_error("Runtime error occurred!");
+    } else if (n == 2) {
+        throw out_of_range("Out of range error occurred!");
+    }
+}
+
+int main() {
+    try {
+        mightGoWrong(2);
+    } catch (const runtime_error &e) {
+        cout &lt;&lt; "Caught a runtime_error: " &lt;&lt; e.what() &lt;&lt; endl;
+    } catch (const out_of_range &e) {
+        cout &lt;&lt; "Caught an out_of_range: " &lt;&lt; e.what() &lt;&lt; endl;
+    } catch (...) {
+        cout &lt;&lt; "Caught an unknown exception" &lt;&lt; endl;
+    }
+
+    return 0;
+}
+    </code></pre>
+    
+    <h3>Output:</h3>
+    <div class="output">
+        Caught an out_of_range: Out of range error occurred!
+    </div>
+    
+    <h3>3. Exception Handling with Custom Exceptions</h3>
+    <p>The following C++ code demonstrates how to define and use custom exceptions:</p>
+    
+    <pre><code>
+#include &lt;iostream&gt;
+
+using namespace std;
+
+// Custom exception class
+class MyException : public exception {
+public:
+    const char* what() const noexcept override {
+        return "Custom exception occurred!";
+    }
+};
+
+void mightGoWrong() {
+    throw MyException();
+}
+
+int main() {
+    try {
+        mightGoWrong();
+    } catch (const MyException &e) {
+        cout &lt;&lt; "Caught a MyException: " &lt;&lt; e.what() &lt;&lt; endl;
+    }
+
+    return 0;
+}
+    </code></pre>
+    
+    <h3>Output:</h3>
+    <div class="output">
+        Caught a MyException: Custom exception occurred!
+    </div>
+    
+    <h2>Error Handling with File Operations</h2>
+    
+    <p>In C++, error handling can also be applied to file operations. The following C++ code demonstrates how to handle file-related errors:</p>
+    
+    <pre><code>
+#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+
+using namespace std;
+
+int main() {
+    ifstream inFile("nonexistent_file.txt");
+
+    if (!inFile) {
+        cerr &lt;&lt; "Error opening file for reading!" &lt;&lt; endl;
+        return 1;
+    }
+
+    // File operations...
+    inFile.close();
+    
+    return 0;
+}
+    </code></pre>
+    
+    <h3>Output:</h3>
+    <div class="output">
+        Error opening file for reading!
+    </div>
+    
+</body>
+</html>

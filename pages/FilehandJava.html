@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>File Handling in Java</title>
+	<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<h1>File Handling in Java</h1>
+	<h2>Reading a File in Java</h2>
+	<p>Java provides several ways to read a file, including using the `FileReader` class, the `BufferedReader` class, and the `Scanner` class.</p>
+	<p>Here is an example of how to read a file using the `BufferedReader` class:</p>
+	<pre><code>
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+
+public class ReadFileExample {
+    public static void main(String[] args) {
+        try (BufferedReader reader = new BufferedReader(new FileReader("example.txt"))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                System.out.println(line);
+            }
+        } catch (IOException e) {
+            System.out.println("Error reading file: " + e.getMessage());
+        }
+    }
+}
+</code></pre>
+	
+	<h2>Output:</h2>
+	<div class="output">
+		This is an example file.<br>
+		It has multiple lines.<br>
+		Each line is read and printed separately.
+	</div>
+	
+	<h2>Writing a File in Java</h2>
+	<p>Java provides several ways to write a file, including using the `FileWriter` class, the `BufferedWriter` class, and the `PrintWriter` class.</p>
+	<p>Here is an example of how to write a file using the `BufferedWriter` class:</p>
+	<pre><code>
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
+
+public class WriteFileExample {
+    public static void main(String[] args) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter("example.txt"))) {
+            writer.write("Hello, World!");
+            writer.newLine();
+            writer.write("This is an example file.");
+        } catch (IOException e) {
+            System.out.println("Error writing file: " + e.getMessage());
+        }
+    }
+}
+</code></pre>
+	
+	<h2>Output:</h2>
+	<div class="output">
+		The file "example.txt" has been created with the following contents:<br>
+		Hello, World!<br>
+		This is an example file.
+	</div>
+	
+	<h2>Using Java's NIO API</h2>
+	<p>Java's NIO (Non-blocking I/O) API provides a more efficient way to read and write files.</p>
+	<p>Here is an example of how to read and write a file using the NIO API:</p>
+	<pre><code>
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+public class NIOExample {
+    public static void main(String[] args) {
+        try {
+            // Read a file
+            String contents = new String(Files.readAllBytes(Paths.get("example.txt")));
+            System.out.println(contents);
+
+            // Write a file
+            Files.write(Paths.get("example.txt"), "Hello, World!".getBytes());
+        } catch (IOException e) {
+            System.out.println("Error reading or writing file: " + e.getMessage());
+        }
+    }
+}
+</code></pre>
+	
+	<h2>Output:</h2>
+	<div class="output">
+		The file "example.txt" has been read and its contents are:<br>
+		Hello, World!<br>
+		This is an example file.<br>
+		The file "example.txt" has been written with the following contents:<br>
+		Hello, World!
+	</div>
+</body>
+</html>
